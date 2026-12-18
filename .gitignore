@@ -241,3 +241,6 @@ dumps_*_run.log
 scratch/
 eval_pn_fix/
 evaluation_results_obs100/
+
+# arsip artefak eksperimen (log/checkpoint) - disimpan lokal, tidak diverifikasi
+eksperimen_2026-12/

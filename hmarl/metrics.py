@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 
-from hmarl.env import get_action_category, ACTION_CATEGORIES
+from hmarl.env import get_action_category, ACTION_CATEGORIES, role_formation_targets
 
 
 # ---------------------------------------------------------------------------
@@ -282,15 +282,10 @@ def formation_adherence_index(
         ball = gs.get('ball', [0, 0, 0])
         ball_x, ball_y = ball[0], ball[1]
 
-        template = [
-            [-0.95, 0.0], [-0.5, -0.15], [-0.5, 0.15],
-            [-0.3, -0.35], [-0.3, 0.35],
-            [-0.1, 0.0], [0.1, -0.2], [0.1, 0.2],
-            [0.3, -0.35], [0.3, 0.35], [0.5, 0.0],
-        ]
-
-        shift_x = ball_x * 0.3
-        shift_y = ball_y * 0.15
+        # 2026-12-15 bug fix: targets follow each player's ROLE, not the player
+        # index (GRF player order is not role order).  One shared definition
+        # with the reward shaping: hmarl.env.role_formation_targets.
+        targets = role_formation_targets(gs, [ball_x, ball_y], team=team_side)
 
         positions = gs.get(f'{team_side}_team', [])
         if len(positions) < 11:
@@ -298,8 +293,7 @@ def formation_adherence_index(
 
         total_dev = 0.0
         for i in range(11):
-            tx = np.clip(template[i][0] + shift_x, -1.0, 1.0)
-            ty = np.clip(template[i][1] + shift_y, -0.42, 0.42)
+            tx, ty = targets[i]
             actual = positions[i]
             d = np.sqrt((actual[0] - tx)**2 + (actual[1] - ty)**2)
             total_dev += d

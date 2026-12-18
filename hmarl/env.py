@@ -4,7 +4,7 @@ import atexit
 import os
 import types
 import weakref
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import gfootball.env as football_env
 import numpy as np
@@ -111,15 +111,23 @@ ACTION_CATEGORIES = {
 # HMARL_MASK_RELEASE_NOOP=0 restores it.
 MASK_RELEASE_NOOP = os.environ.get('HMARL_MASK_RELEASE_NOOP', '1') == '1'
 
+# 2026-12-08: 14/15/18 (release_direction / release_sprint / release_dribble)
+# are no-ops that happen to PRESERVE the current movement under GRF sticky
+# actions.  Spamming 14 is the cheapest way to "keep running", so the policy
+# collapsed onto it in 68.9% (3M run) and 99.1% (obs106) of steps -- and that
+# is exactly the reported symptom "semua pemain berlari ke arah yang sama".
+# The 2026-10-26 mask only removed 14/15/16/18 while WE owned the ball, i.e.
+# during the ~6% of steps with possession; the attractor survived the other
+# 94%.  They are now illegal in every ownership mode: keeping a direction is
+# still free (repeat the movement action, which sticky actions hold), so no
+# capability is lost.
+# 18 (release_dribble) is a real action once dribbling, so it stays legal
+_ALWAYS_ILLEGAL_NOOP = (14, 15) if MASK_RELEASE_NOOP else ()
+
 _ILLEGAL_BY_OWNER = {
-    # 2026-10-26: 14/15/18 (release_direction/sprint/dribble) are no-op
-    # releases, not passes.  The 3M policy spent 68.9% of its actions on
-    # release_direction and the obs106 arm 99.1%, which is exactly the
-    # degenerate attractor this mask removes: with the ball at our feet the
-    # agent must now do something that moves the ball (pass/shot/dribble).
-    0: (14, 15, 16, 18) if MASK_RELEASE_NOOP else (16,),
-    1: (9, 10, 11, 12, 17, 18),        # opponent has it: no pass/shot/dribble
-    -1: (9, 10, 11, 12, 16, 17, 18),   # loose ball: those + sliding
+    0: _ALWAYS_ILLEGAL_NOOP + (16,),        # we own: + no sliding (18 stays legal)
+    1: _ALWAYS_ILLEGAL_NOOP + (9, 10, 11, 12, 17, 18),  # opponent owns: no pass/shot/dribble
+    -1: _ALWAYS_ILLEGAL_NOOP + (9, 10, 11, 12, 16, 17, 18),  # loose: those + sliding
 }
 
 
@@ -332,6 +340,82 @@ def _parse_simple115v2(flat: np.ndarray) -> Dict[str, Any]:
         state['game_mode'] = 0
 
     return state
+
+
+# ---------------------------------------------------------------------------
+# Role-based formation targets (2026-12-15)
+# ---------------------------------------------------------------------------
+# BUG FIX: compute_formation_targets() and metrics.formation_adherence_index()
+# both indexed a fixed slot template by PLAYER INDEX.  GRF does not order the
+# eleven players by role: at kickoff the left team came back as
+#   roles = [0 7 9 2 1 1 3 5 5 5 6]
+# i.e. index 1 is a right winger (7) while the template expected a centre back.
+# The shaping therefore pulled players towards positions that do not belong to
+# their role -- which is one concrete cause of the reported symptom "semua
+# pemain berlari ke arah yang sama" and of FAI scoring 0.83 while the team
+# conceded 10 goals per episode.  Targets are now derived from the role id,
+# with symmetric slots assigned within a group of equal roles.
+_ROLE_BASE_SLOT = {
+    ROLE_GK: (-0.92, 0.00),
+    ROLE_CB: (-0.62, 0.00),   # split left/right below
+    ROLE_LB: (-0.55, -0.30),
+    ROLE_RB: (-0.55, 0.30),
+    ROLE_DM: (-0.30, 0.00),
+    ROLE_CM: (-0.15, 0.00),   # split below
+    ROLE_LM: (0.25, -0.32),
+    ROLE_RM: (0.25, 0.32),
+    ROLE_AM: (0.10, 0.00),
+    ROLE_CF: (0.40, 0.00),
+}
+
+_ROLE_SPREAD = {ROLE_CB: 0.24, ROLE_CM: 0.28}   # full separation (n=2 -> +-half)
+
+
+def role_formation_targets(game_state: Dict, ball_pos: Optional[List[float]] = None,
+                           team: str = 'left', shift: bool = False) -> List[List[float]]:
+    """Formation target per player index, derived from each player's ROLE.
+
+    Shared by the reward shaping (hmarl/reward.py) and the FAI metric
+    (hmarl/metrics.py) so the two cannot disagree.
+    """
+    _raw_roles = game_state.get(f'{team}_team_roles')
+    roles = list(np.asarray(_raw_roles).ravel())[:11] if _raw_roles is not None else []
+    if len(roles) < 11:
+        roles = [ROLE_GK, ROLE_CB, ROLE_CB, ROLE_LB, ROLE_RB,
+                 ROLE_DM, ROLE_CM, ROLE_CM, ROLE_LM, ROLE_RM, ROLE_CF]
+
+    # 2026-12-15: shift=False by default.  Ball-relative shifting made the
+    # potential farmable: when the ball sits deep in our own half every target
+    # moved back with it, so the eleven agents earned formation reward by
+    # retreating together.  The dump of dumps_ent003_10m showed exactly that
+    # attractor ("left" 20.7% + "top_right" 14.1% of all actions, possession
+    # falling).  Role zones are now absolute; shifting stays available for
+    # reporting only.
+    if shift:
+        if ball_pos is None:
+            ball_pos = get_ball_position(game_state)
+        shift_x = ball_pos[0] * 0.3
+        shift_y = ball_pos[1] * 0.15
+    else:
+        shift_x = 0.0
+        shift_y = 0.0
+
+    # group indices by role so duplicates can be spread symmetrically
+    groups: Dict[int, List[int]] = {}
+    for i, r in enumerate(roles):
+        groups.setdefault(int(r), []).append(i)
+
+    targets = [[0.0, 0.0] for _ in range(11)]
+    for role, idxs in groups.items():
+        bx, by = _ROLE_BASE_SLOT.get(role, (0.0, 0.0))
+        spread = _ROLE_SPREAD.get(role, 0.0)
+        n = len(idxs)
+        for k, i in enumerate(sorted(idxs)):
+            # n == 1 -> centre; n == 2 -> -/ +; n == 3 -> -/0/+
+            off = 0.0 if n == 1 else (k - (n - 1) / 2.0) * spread
+            targets[i] = [float(np.clip(bx + shift_x, -1.0, 1.0)),
+                          float(np.clip(by + off + shift_y, -0.42, 0.42))]
+    return targets
 
 
 def get_ball_position(game_state: Dict) -> List[float]:

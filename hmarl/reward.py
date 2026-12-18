@@ -18,7 +18,7 @@ from hmarl.env import (
     ROLE_GK, ROLE_CB, ROLE_LB, ROLE_RB, ROLE_DM, ROLE_CM,
     ROLE_LM, ROLE_RM, ROLE_AM, ROLE_CF,
     get_ball_position, get_player_position, get_distance,
-    get_action_category, ACTION_CATEGORIES,
+    get_action_category, ACTION_CATEGORIES, role_formation_targets,
 )
 from hmarl.policy import (
     STRATEGY_HIGH_PRESSING, STRATEGY_COUNTER_ATTACK, STRATEGY_POSSESSION,
@@ -63,7 +63,10 @@ GAME_DRAW = 0.0
 GAME_LOSE = -15.0
 
 # Concede penalty: per goal against during episode
-CONCEDE_PENALTY = -0.5   # (was -2.0; scaled -2.5/goal, was -10/goal)
+CONCEDE_PENALTY = -1.5   # 2026-12-08: -0.5 -> -1.5 (scaled -7.5/goal).
+# At -2.5/goal a conceded goal cost 10% of a scored goal (25.0), so defence
+# had almost no weight while the team already conceded 9.3 goals/ep.  -7.5
+# keeps one goal scored (25.0) clearly worth 3.3 conceded goals.
 
 # Goal scored: per goal FOR during episode (mirror of CONCEDE_PENALTY).
 # 2026-10-17 diagnosis: mid-episode team_reward was hard-coded 0.0, so the only
@@ -92,46 +95,42 @@ GK_BOX_X = -0.7
 GK_BOX_Y = 0.26
 ALPHA_GK = 0.02   # per-step penalty weight (was 0.3)
 
+# --- 2026-12-08 (sidang fix bundle) -------------------------------------
+# Diagnosis from dumps_fix1m (1M steps, mask + ent_coef 0.03): mode collapse
+# gone (action share ~8% each, 48 pass attempts/ep) but the *outcome* stayed
+# at random-policy level: possession 6%, completed passes 0.5/ep, goals
+# against 9.3/ep, goals for 0.  Reading: without the ball neither attack nor
+# defence can be learned, and nothing in the reward made holding the ball or
+# completing a pass pay.
+ALPHA_POSS = 0.05    # per-step bonus while our team owns the ball
+PASS_BONUS = 1.0     # per completed pass (delta of successful_passes)
+
+# 2026-12-15: per-agent formation potential shaping.  The per-agent FAI/RCI
+# terms above were scaled by 1/N to keep the team total unchanged, which left
+# each agent with ~5e-4 per step against team-level noise of order 0.7 -- after
+# minibatch advantage normalisation that is indistinguishable from zero, and
+# dumps_easy_ckpt10m (2,3M steps) stayed flat with entropy locked at 2.2.
+# This term is potential-based and per agent: phi_i = -distance_to_target_i /
+# D_MAX, r_i = ALPHA_FORM * (phi_i(t+1) - phi_i(t)).  Bounded per episode by
+# ALPHA_FORM * 2 (|phi| <= 1), cannot be farmed, and the optimum is unchanged
+# under gamma=1 (Ng et al. 1999).
+ALPHA_FORM = 10.0
+FORM_CLIP = 0.15     # per-step clip on delta-phi
+
+
 
 def compute_formation_targets(
     game_state: Dict,
     ball_pos: List[float],
 ) -> List[List[float]]:
-    """Compute dynamic formation target positions based on ball position.
+    """Role-based formation targets (2026-12-15 bug fix).
 
-    Shifts the formation template toward the ball side to create
-    realistic tactical positioning.
+    Delegates to hmarl.env.role_formation_targets so the reward shaping and the
+    FAI metric share one definition.  The previous index-based template mapped
+    the wrong slot to each player (GRF's player order is not role order) and
+    actively rewarded players for leaving their assigned positions.
     """
-    ball_x = ball_pos[0]
-    ball_y = ball_pos[1]
-
-    # 4-3-3 formation template (role_id -> [x, y])
-    # Aligns with env.py FORMATION_433 role assignments
-    template = [
-        [-0.92,  0.00],  # 0: GK
-        [-0.62, -0.12],  # 1: CB
-        [-0.62,  0.12],  # 2: CB
-        [-0.58, -0.32],  # 3: LB
-        [-0.58,  0.32],  # 4: RB
-        [-0.30,  0.00],  # 5: DM
-        [-0.22, -0.16],  # 6: CM
-        [-0.22,  0.16],  # 7: CM
-        [ 0.25, -0.32],  # 8: LM
-        [ 0.25,  0.32],  # 9: RM
-        [ 0.38,  0.00],  # 10: CF
-    ]
-
-    # Shift entire formation forward/backward based on ball position
-    shift_x = ball_x * 0.3  # Move formation up to 30% toward ball
-    shift_y = ball_y * 0.15  # Slight lateral shift
-
-    targets = []
-    for i, (tx, ty) in enumerate(template):
-        new_x = np.clip(tx + shift_x, -1.0, 1.0)
-        new_y = np.clip(ty + shift_y, -0.42, 0.42)
-        targets.append([new_x, new_y])
-
-    return targets
+    return role_formation_targets(game_state, ball_pos)
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +244,8 @@ class PassTracker:
         self._pass_start_pos = None
         self._prev_owned_team = -1
         self._prev_owned_player = -1
+        self.last_passer = -1
+        self.last_receiver = -1
 
     def update(self, game_state: Dict, prev_game_state: Dict = None):
         """Update pass tracking with current game state.
@@ -264,6 +265,9 @@ class PassTracker:
                 # Pass completed within our team
                 self.pass_attempts += 1
                 self.successful_passes += 1
+                # 2026-12-08: attribution for per-agent pass credit
+                self.last_passer = prev_player
+                self.last_receiver = ball_owned_player
 
                 # Check if progressive using pass initiator position
                 if self._pass_start_pos is not None:
@@ -384,6 +388,38 @@ class RCITracker:
 
 
 # ---------------------------------------------------------------------------
+# Per-agent formation potential tracker (2026-12-15)
+# ---------------------------------------------------------------------------
+class FormationPotentialTracker:
+    """Potential-based formation shaping credited per agent.
+
+    phi_i(game_state) = -distance(player_i, formation_target_i) / D_MAX
+    r_i = ALPHA_FORM * clip(phi_i(t+1) - phi_i(t), -FORM_CLIP, FORM_CLIP)
+    """
+
+    def __init__(self, num_agents: int = 11):
+        self.num_agents = num_agents
+        self.prev_phi = None
+
+    def reset(self):
+        self.prev_phi = None
+
+    def update(self, game_state: Dict, num_agents: Optional[int] = None) -> np.ndarray:
+        n = num_agents or self.num_agents
+        targets = compute_formation_targets(game_state, get_ball_position(game_state))
+        phi = np.empty(n)
+        for i in range(n):
+            d = get_distance(get_player_position(game_state, 'left', i), targets[i])
+            phi[i] = -d / D_MAX
+        if self.prev_phi is None or len(self.prev_phi) != n:
+            self.prev_phi = phi
+            return np.zeros(n)
+        delta = np.clip(phi - self.prev_phi, -FORM_CLIP, FORM_CLIP)
+        self.prev_phi = phi
+        return ALPHA_FORM * delta
+
+
+# ---------------------------------------------------------------------------
 # Combined reward computation
 # ---------------------------------------------------------------------------
 def compute_hierarchical_reward(
@@ -399,6 +435,8 @@ def compute_hierarchical_reward(
     enable_ppr: bool = True,
     enable_rci: bool = True,
     enable_gk_penalty: bool = True,
+    enable_possession: bool = True,
+    formation_tracker: Optional[FormationPotentialTracker] = None,
 ) -> Tuple[float, Dict[str, float]]:
     """Compute combined hierarchical reward.
 
@@ -440,13 +478,70 @@ def compute_hierarchical_reward(
         if overshoot > 0:
             r_gk = -ALPHA_GK * overshoot
 
-    # Combined reward
+    # Possession bonus: pay for holding the ball (2026-12-08)
+    r_poss = ALPHA_POSS if (enable_possession and game_state.get('ball_owned_team', -1) == 0) else 0.0
+
+    # Combined reward terms (kept for logging / comparability)
     r_high = ALPHA_HIGH * rho_fa
     r_mid = ALPHA_MID * ppr
     r_low = ALPHA_LOW * avg_rci
     r_prog = ALPHA_PROG * r_progression
 
-    total = GAME_SCALE * game_reward + r_high + r_mid + r_low + r_prog + r_gk
+    # --- 2026-12-08: per-agent credit assignment ---------------------------
+    # dumps_fix3m (1,9M steps) showed entropy flat at 2.23 and GF/GA flat at
+    # 0/10.4: with one shared scalar for eleven agents that act independently,
+    # the only learnable signal is the team average, whose variance is ~11x
+    # the individual contribution.  Every agent sees a noise baseline and the
+    # gradient averages to zero.  The reward is therefore split into a team
+    # share plus components owned by a specific agent: formation adherence of
+    # agent i, RCI of agent i, possession bonus for the ball carrier, and pass
+    # bonus for the passer and the receiver.  FAI/RCI per-agent terms carry a
+    # 1/N factor so the team total matches the earlier shared term.
+    team_share = (GAME_SCALE * game_reward + r_mid + r_prog + r_gk) / num_agents
+    per_agent = np.full(num_agents, team_share, dtype=float)
+
+    if enable_fai:
+        _targets = compute_formation_targets(game_state, get_ball_position(game_state))
+        for i in range(num_agents):
+            _d = get_distance(get_player_position(game_state, 'left', i), _targets[i])
+            per_agent[i] += (ALPHA_HIGH / num_agents) * float(np.clip(1.0 - _d / D_MAX, 0.0, 1.0))
+
+    if enable_rci:
+        for i in range(num_agents):
+            if i < len(actual_actions) and i < len(ideal_actions):
+                _match = 1.0 if (
+                    get_action_category(actual_actions[i])
+                    == get_action_category(ideal_actions[i])
+                ) else 0.0
+                per_agent[i] += (ALPHA_LOW / num_agents) * _match
+
+    if enable_possession:
+        _owner = game_state.get('ball_owned_player', -1)
+        _team = game_state.get('ball_owned_team', -1)
+        if _team == 0 and 0 <= _owner < num_agents:
+            per_agent[_owner] += ALPHA_POSS
+
+    # Per-agent formation potential shaping (2026-12-15)
+    r_form = 0.0
+    if formation_tracker is not None:
+        _rf = formation_tracker.update(game_state, num_agents)
+        per_agent += _rf
+        r_form = float(np.mean(_rf))
+
+    # Completed-pass bonus: credited to passer and receiver (per-agent)
+    r_pass = 0.0
+    if enable_ppr:
+        _paid = getattr(pass_tracker, '_paid_success', 0)
+        _new = pass_tracker.successful_passes - _paid
+        if _new > 0:
+            r_pass = PASS_BONUS * _new
+            for _idx in (getattr(pass_tracker, 'last_passer', -1),
+                         getattr(pass_tracker, 'last_receiver', -1)):
+                if 0 <= _idx < num_agents:
+                    per_agent[_idx] += PASS_BONUS * _new
+        pass_tracker._paid_success = pass_tracker.successful_passes
+
+    total = float(per_agent.sum())
 
     breakdown = {
         'game_reward': GAME_SCALE * game_reward,
@@ -458,6 +553,10 @@ def compute_hierarchical_reward(
         'r_low': r_low,
         'r_progression': r_prog,
         'r_gk_penalty': r_gk,
+        'r_possession': r_poss,
+        'r_pass_bonus': r_pass,
+        'r_formation': r_form,
+        'per_agent': per_agent,
         'total': total,
     }
 

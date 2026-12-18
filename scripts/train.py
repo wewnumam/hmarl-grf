@@ -53,7 +53,8 @@ from hmarl.policy import (
     STRATEGY_POSSESSION,
 )
 from hmarl.expert import ExpertPolicyAllAgents
-from hmarl.reward import PassTracker, RCITracker, BallProgressionTracker, compute_hierarchical_reward, CONCEDE_PENALTY, GOAL_REWARD
+from hmarl.reward import (PassTracker, RCITracker, BallProgressionTracker, FormationPotentialTracker,
+                          compute_hierarchical_reward, CONCEDE_PENALTY, GOAL_REWARD)
 from hmarl.metrics import (
     compute_win_rate, compute_goal_difference,
     pass_success_ratio, progressive_pass_ratio,
@@ -77,7 +78,15 @@ GAE_LAMBDA = 0.95      # GAE lambda — thesis Table 9 (BAB IV: "GAE-λ = 0,95")
                        # 11_vs_11_stochastic, GAE 0.95).  The 0.99 value belonged
                        # to the obs10x ladder, which is archived, not reported.
 CLIP_RANGE = 0.2      # PPO clip range
-ENT_COEF = 0.03       # 2026-10-26: raised 0.01 -> 0.03 for the post-3M fix run.
+# 2026-12-15: overridable for the entropy sweep (greedy eval of the
+# formrole checkpoint showed 38.7% possession vs 10% under sampling).
+ENT_COEF = float(os.environ.get("ENT_COEF", "0.015"))
+_ENT_COEF_DOC = 0.015      # 2026-12-08: 0.03 -> 0.015.  At 0.03 the 1M fix run stayed
+                      # near-uniform (~8% per action, entropy ~2.4), so possession
+                      # stayed at 6% and completed passes at 0.5/ep.  The degenerate
+                      # attractor that forced 0.03 (release_* no-op spam) is now masked
+                      # in EVERY ownership mode (hmarl/env.py), so the policy can be
+                      # allowed to sharpen again without collapsing onto it.
                       # Evidence that 0.01 was too weak: entropy fell 2.45->1.94
                       # (min 0.49) across the 3M run and the obs106 arm collapsed
                       # onto one action (99.1% action 14); the 3M policy also
@@ -199,11 +208,18 @@ class RolloutBuffer:
         """Record current buffer position for the latest agent."""
         self.agent_buffer_indices.append(len(self.rewards) - 1)
 
-    def fill_timestep_reward(self, reward_per_agent: float):
-        """Fill reward for all agents in the current timestep."""
-        for idx in self.agent_buffer_indices:
-            if idx < len(self.rewards):
-                self.rewards[idx] = reward_per_agent
+    def fill_timestep_reward(self, reward_per_agent):
+        """Fill reward for all agents in the current timestep.
+
+        2026-12-08: accepts either one scalar (legacy, team-shared) or a vector
+        of length len(agent_buffer_indices) for per-agent rewards.
+        """
+        vec = np.atleast_1d(np.asarray(reward_per_agent, dtype=float))
+        if vec.size == 1:
+            vec = np.full(len(self.agent_buffer_indices), float(vec[0]))
+        for k, idx in enumerate(self.agent_buffer_indices):
+            if idx < len(self.rewards) and k < vec.size:
+                self.rewards[idx] = float(vec[k])
 
     def add_timestep_reward(self, extra_reward_per_agent: float):
         """Add a bonus (e.g. the terminal win/lose reward) on top of the
@@ -337,6 +353,7 @@ class HMARLTrainer:
         self.pass_tracker = PassTracker()
         self.rci_tracker = RCITracker(num_agents=self.num_agents)
         self.ball_progression_tracker = BallProgressionTracker()
+        self.formation_tracker = FormationPotentialTracker(num_agents=self.num_agents)
 
         # Logging
         self.writer = SummaryWriter(log_dir=f"{log_dir}/hmarl_runs")
@@ -390,6 +407,7 @@ class HMARLTrainer:
         self.pass_tracker.reset()
         self.rci_tracker.reset()
         self.ball_progression_tracker.reset()
+        self.formation_tracker.reset()
 
         episode_reward = 0.0
         episode_steps = 0
@@ -532,14 +550,19 @@ class HMARLTrainer:
                 pass_tracker=self.pass_tracker,
                 rci_tracker=self.rci_tracker,
                 ball_progression_tracker=self.ball_progression_tracker,
+                formation_tracker=self.formation_tracker,
                 enable_fai=ENABLE_FAI,
                 enable_ppr=ENABLE_PPR,
                 enable_rci=ENABLE_RCI,
             )
 
-            # Update buffer rewards (per-agent share of team reward)
+            # Update buffer rewards (2026-12-08: per-agent credit vector)
             if training:
-                self.buffer.fill_timestep_reward(total_reward / self.num_agents)
+                _pa = reward_breakdown.get('per_agent')
+                if _pa is not None and len(_pa) == self.num_agents:
+                    self.buffer.fill_timestep_reward(np.asarray(_pa, dtype=float))
+                else:
+                    self.buffer.fill_timestep_reward(total_reward / self.num_agents)
                 # Mark done for all agents in this timestep if episode ended
                 if done:
                     for idx in self.buffer.agent_buffer_indices:
@@ -552,6 +575,8 @@ class HMARLTrainer:
 
             # Accumulate reward breakdown
             for k, v in reward_breakdown.items():
+                if k == 'per_agent':
+                    continue  # 2026-12-08: vector, not a scalar component
                 breakdown_sums[k] = breakdown_sums.get(k, 0.0) + float(v)
                 if k in ('r_progression', 'r_mid'):
                     abs_sums[k] = abs_sums.get(k, 0.0) + abs(float(v))
@@ -770,6 +795,9 @@ class HMARLTrainer:
             'episode_r_mid': [],
             'episode_r_low': [],
             'episode_r_progression': [],
+            'episode_r_possession': [],   # 2026-12-08: shaping penguasaan bola
+            'episode_r_pass_bonus': [],   # 2026-12-08: bonus umpan sukses
+            'episode_r_formation': [],    # 2026-12-15: shaping formasi potensial
             # Density diagnostics: mean |value| per step (2026-10-15)
             'episode_r_progression_abs': [],
             'episode_r_mid_abs': [],
@@ -848,6 +876,9 @@ class HMARLTrainer:
         self._train_log['episode_r_low'].append(float(rb_avg.get('r_low', 0.0)))
         self._train_log['episode_r_progression'].append(float(rb_avg.get('r_progression', 0.0)))
         self._train_log['episode_r_progression_abs'].append(float(rb_avg.get('r_progression_abs', 0.0)))
+        self._train_log['episode_r_possession'].append(float(rb_avg.get('r_possession', 0.0)))
+        self._train_log['episode_r_pass_bonus'].append(float(rb_avg.get('r_pass_bonus', 0.0)))
+        self._train_log['episode_r_formation'].append(float(rb_avg.get('r_formation', 0.0)))
         self._train_log['episode_r_mid_abs'].append(float(rb_avg.get('r_mid_abs', 0.0)))
 
         # Action distribution: count of each action across all agents in episode

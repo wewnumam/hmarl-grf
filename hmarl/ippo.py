@@ -5,8 +5,10 @@ No hierarchical structure - flat policy from observation to action.
 Used as comparison baseline per thesis BAB_4.
 
 Note: Baselines use game reward only (no FAI/PPR/RCI reward shaping).
-This ensures a fair comparison — HMARL's improvement over baselines
-is attributed to the hierarchical architecture, not reward shaping.
+Consequence: any gap versus HMARL is confounded by the reward function,
+so it cannot be attributed to the hierarchical architecture alone. Use the
+`flat_policy` arm (identical reward, sub-goal channel zeroed) as the
+primary comparison for the hierarchy claim.
 
 Reference: Song et al. (2024) - An Empirical Study on Google Research Football
 """
