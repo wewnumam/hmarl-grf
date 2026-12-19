@@ -69,19 +69,29 @@ from hmarl.run_logging import (
 # ---------------------------------------------------------------------------
 # PPO Hyperparameters (from thesis Table 9)
 # ---------------------------------------------------------------------------
-LEARNING_RATE = 3e-4
-GAMMA = 1.0           # Song et al. (2024): gamma=1 most stable for 11v11
+LEARNING_RATE = 1.2e-4   # 2026-12-18: Kurach et al. (2020) PPO best-scoring 1.19e-4
+GAMMA = 0.997         # 2026-12-18: 1.0 -> 0.997 (Kurach et al. 2020, PPO
+                      # best-scoring gamma).  At gamma=1 every potential-based
+                      # shaping term (progression, per-agent formation)
+                      # telescopes to alpha*(phi_T - phi_0) and stops acting as
+                      # a dense per-step signal — the exact thing it was added
+                      # for.  The Ng et al. (1999) optimum-invariance argument
+                      # is stated for gamma < 1.
 GAE_LAMBDA = 0.95      # GAE lambda — thesis Table 9 (BAB IV: "GAE-λ = 0,95")
                        # 2026-10-24: restored 0.99 -> 0.95.  The 3M run must match
                        # the hyperparameter table written in BAB IV/V, and it
                        # continues the lineage of the reported run (dumps/,
                        # 11_vs_11_stochastic, GAE 0.95).  The 0.99 value belonged
                        # to the obs10x ladder, which is archived, not reported.
-CLIP_RANGE = 0.2      # PPO clip range
+CLIP_RANGE = 0.1      # PPO clip range (2026-12-18: 0.2 -> 0.1, Kurach et al. 2020)
 # 2026-12-15: overridable for the entropy sweep (greedy eval of the
 # formrole checkpoint showed 38.7% possession vs 10% under sampling).
-ENT_COEF = float(os.environ.get("ENT_COEF", "0.015"))
-_ENT_COEF_DOC = 0.015      # 2026-12-08: 0.03 -> 0.015.  At 0.03 the 1M fix run stayed
+ENT_COEF = float(os.environ.get("ENT_COEF", "0.003"))
+_ENT_COEF_DOC = 0.003      # 2026-12-18: 0.015 -> 0.003 (Kurach et al. 2020 PPO
+                      # best-scoring 0.00155, best-checkpoint 0.003).  0.015 was
+                      # 5-10x above the paper's tuned range and kept the policy
+                      # near-uniform: entropy locked at ~2.2 against ln 19 = 2.94
+                      # for 3M steps, possession 6-13%, GF 0.
                       # near-uniform (~8% per action, entropy ~2.4), so possession
                       # stayed at 6% and completed passes at 0.5/ep.  The degenerate
                       # attractor that forced 0.03 (release_* no-op spam) is now masked
@@ -95,8 +105,11 @@ _ENT_COEF_DOC = 0.015      # 2026-12-08: 0.03 -> 0.015.  At 0.03 the 1M fix run 
                       # 0.01 (2026-10-24) so the reported 3M run matched Table 9;
                       # Table 9 is patched to 0,03 for the fix run.
 VF_COEF = 0.5         # Value loss coefficient (c1)
-MINIBATCH_SIZE = 64
-NUM_EPOCHS = 4        # PPO epochs per update
+MINIBATCH_SIZE = 2048   # 2026-12-18: 64 -> 2048 (Kurach et al. 2020: 4-8
+                        # minibatches of ~2k over 16x512 unroll).  A 64-sample
+                        # estimate of the advantage over 33k transitions per
+                        # episode is dominated by noise.
+NUM_EPOCHS = 2        # PPO epochs per update (Kurach et al. 2020: 2)
 TOTAL_TIMESTEPS = 3_000_000  # 2-5 juta (thesis)
 # 2026-10-18: 3000 -> 1500 (leg 5) -> back to 3000 (leg 6).
 # The halving was meant to double terminal-reward density, but the obs105 run
@@ -292,12 +305,19 @@ class HMARLTrainer:
         render: bool = False,
         scenario: str = "11_vs_11_stochastic",
         checkpoint_reward: bool = False,
+        init_from: str = None,
+        flat_policy: bool = False,
     ):
         self.total_timesteps = total_timesteps
         self.log_dir = log_dir
         self.model_dir = model_dir
         self.render = render
         self.scenario = scenario
+        # 2026-12-18: ablation arm.  flat_policy zeroes the sub-goal embedding,
+        # so the low-level policy sees no hierarchical context while the
+        # network, PPO settings and reward stay identical.  Without this arm the
+        # HMARL-vs-flat comparison is confounded by the reward function.
+        self.flat_policy = flat_policy
         # GRF built-in checkpoint reward on top of scoring (dense backcourt ->
         # frontcourt signal; Saltyfish recipe for the early PVE phase).
         self.checkpoint_reward = checkpoint_reward
@@ -312,6 +332,11 @@ class HMARLTrainer:
             "11_vs_11_hard_stochastic": {"env": "11_vs_11_hard_stochastic", "agents": 11},
             "academy_single_goal_versus_lazy": {"env": "academy_single_goal_versus_lazy", "agents": 11},
             "academy_empty_goal": {"env": "academy_empty_goal", "agents": 1},
+            # 2026-12-18 curriculum: 1 actor first.  The 11v11 arm registers
+            # policy loss ~1e-4 and entropy flat at 2.32 for 350 episodes on
+            # the Kurach-parity config, i.e. the blocker is credit ambiguity
+            # among eleven simultaneous actors, not the reward or lr.
+            "academy_run_to_score": {"env": "academy_run_to_score", "agents": 1},
             "academy_3_vs_1_with_keeper": {"env": "academy_3_vs_1_with_keeper", "agents": 3},
         }
         cfg = SCENARIO_MAP.get(scenario, SCENARIO_MAP["11_vs_11_stochastic"])
@@ -341,6 +366,17 @@ class HMARLTrainer:
             head_dim=HEAD_DIM,
             action_dim=ACTION_SPACE_SIZE,
         ).to(DEVICE)
+
+        # Curriculum warm start (2026-12-18): weights only.  The step counter
+        # and the log start from zero, so a leg with --timesteps 3M runs 3M
+        # ADDITIONAL steps and must never be compared as a 3M total.
+        if init_from:
+            _ck = _load_ckpt(init_from, map_location='cpu')
+            self.policy.load_state_dict(_ck['policy_state'])
+            if 'subgoal_embedding_state' in _ck:
+                self.subgoal_embedding.load_state_dict(_ck['subgoal_embedding_state'])
+            print(f"Warm start from {init_from} "
+                  f"(prev step {_ck.get('global_step')}, prev episodes {_ck.get('episode_count')})")
 
         # Optimizer (shared for policy + subgoal embedding)
         params = list(self.policy.parameters()) + list(self.subgoal_embedding.parameters())
@@ -1249,6 +1285,10 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint-reward", action="store_true",
                         help="Add GRF built-in dense checkpoint reward (scoring,checkpoints) — "
                              "early-phase curriculum; drop it once offense works")
+    parser.add_argument("--init-from", type=str, default=None,
+                        help="Warm start the policy weights from a checkpoint (curriculum legs)")
+    parser.add_argument("--flat", dest="flat_policy", action="store_true",
+                        help="Ablation: zero the sub-goal embedding (hierarchy off, reward identical)")
     parser.add_argument("--max-dumps", type=int, default=MAX_DUMPS,
                         help="Max dump files to keep")
 
@@ -1265,6 +1305,8 @@ if __name__ == "__main__":
         render=args.render,
         scenario=args.scenario,
         checkpoint_reward=args.checkpoint_reward,
+        init_from=args.init_from,
+        flat_policy=args.flat_policy,
     )
 
     if args.resume:

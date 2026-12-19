@@ -1,5 +1,12 @@
 # Hasil eksperimen (16–17 Des 2026)
 
+> **Dibaca bersama `TEMUAN_2026-12-18.md`.** Sesi 18 Des mengubah dua hal di
+> dokumen ini: (a) FAI terbukti bergerak ke arah yang salah (tim acak 0,820 >
+> tim terkoordinasi 0,757), jadi angka FAI di bawah tidak boleh dipakai untuk
+> menyimpulkan kualitas koordinasi; (b) RCI lulus uji diskriminatif (Cliff's
+> δ = 1,00, p = 1,5e-11) tetapi seluruh dayanya berasal dari kanal gerak —
+> klaim cakupan metrik harus dipersempit.
+
 Semua angka di bawah berasal dari run yang tercatat; tidak ada yang dibulatkan
 ke arah menguntungkan. Protokol evaluasi: skenario `11_vs_11_easy_stochastic`,
 kebijakan greedy (`argmax`) vs kebijakan acak, jumlah episode sama, `scoring`

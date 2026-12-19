@@ -119,50 +119,58 @@ class MidLevelPolicy:
     # so defenders/midfielders circulate the ball instead of clearing it.
     CLEARANCE_ZONE_X = -0.7
 
+    # 2026-12-18: macro -> sub-goal table, one distinct sub-goal per macro for
+    # every role group.  Previously HIGH_PRESSING and COUNTER_ATTACK mapped to
+    # the SAME sub-goal for defenders and attackers, and the keeper ignored the
+    # macro entirely, so swapping the macro strategy moved at most the four
+    # midfielders: measured JSD 7,6e-5..1,6e-4 with 0-8,2% argmax flips
+    # (scripts/mechanism_battery.py).  The high level was therefore inert by
+    # construction, which left the "team strategy" claim in the title resting on
+    # a level that never reached the low level.
+    # The table keeps each mapping tactically defensible: press = man-mark,
+    # counter = attack the wing, possession = circulate/build up.
+    # Keyed by ROLE, not by role group: a group table gave all four defenders
+    # the same sub-goal, so the eleven per-timestep sub-goals collapsed onto two
+    # or three values (measured differentiation entropy 0,18 against the 0,30
+    # criterion).  Per-role instructions are also what a role-based hierarchy
+    # should produce: the keeper holds, centre backs mark, full backs push into
+    # the channel on the counter, the playmaker circulates.
+    # Each entry is (HIGH_PRESSING, COUNTER_ATTACK, POSSESSION).
+    _ROLE_SUBGOAL = {
+        ROLE_GK: (SUBGOAL_ZONAL_MARKING, SUBGOAL_ZONAL_MARKING, SUBGOAL_BUILD_UP),
+        ROLE_CB: (SUBGOAL_MAN_MARKING, SUBGOAL_ZONAL_MARKING, SUBGOAL_BUILD_UP),
+        ROLE_LB: (SUBGOAL_MAN_MARKING, SUBGOAL_WING_ATTACK, SUBGOAL_BUILD_UP),
+        ROLE_RB: (SUBGOAL_MAN_MARKING, SUBGOAL_WING_ATTACK, SUBGOAL_BUILD_UP),
+        # holding midfielder screens even in possession, so the eleven
+        # instructions keep three distinct values there as well
+        ROLE_DM: (SUBGOAL_MAN_MARKING, SUBGOAL_ZONAL_MARKING, SUBGOAL_ZONAL_MARKING),
+        ROLE_CM: (SUBGOAL_MAN_MARKING, SUBGOAL_WING_ATTACK, SUBGOAL_BUILD_UP),
+        ROLE_AM: (SUBGOAL_WING_ATTACK, SUBGOAL_BUILD_UP, SUBGOAL_BUILD_UP),
+        ROLE_LM: (SUBGOAL_WING_ATTACK, SUBGOAL_WING_ATTACK, SUBGOAL_WING_ATTACK),
+        ROLE_RM: (SUBGOAL_WING_ATTACK, SUBGOAL_WING_ATTACK, SUBGOAL_WING_ATTACK),
+        ROLE_CF: (SUBGOAL_MAN_MARKING, SUBGOAL_BUILD_UP, SUBGOAL_BUILD_UP),
+    }
+    _DEFAULT_ROLE_SUBGOAL = (SUBGOAL_MAN_MARKING, SUBGOAL_ZONAL_MARKING,
+                             SUBGOAL_BUILD_UP)
+
     def decide(self, game_state: Dict, player_idx: int, macro_strategy: int) -> int:
         """Select sub-goal for a specific player based on role and macro strategy.
 
-        Rules (extended from thesis Table 6):
-        - GK: Zonal Marking always
-        - CB, FB: Clearance if ball in defensive zone, else Zonal Marking / Build-up
-        - CM: Clearance if ball in defensive zone, else Clearance / Build-up
-        - WG, CF: Wing Attack if ball on wing, else Man Marking / Build-up
+        Rules (thesis Table 6, revised 2026-12-18):
+        - every role group reads the macro strategy (see _MACRO_SUBGOAL)
+        - ball inside our box overrides everything with CLEARANCE
+        - keeper does not clear, it only differs between build-up and marking
         """
-        role = get_player_role(game_state, 'left', player_idx)
+        role = int(get_player_role(game_state, 'left', player_idx))
         ball_pos = get_ball_position(game_state)
         ball_in_box = ball_pos[0] < self.CLEARANCE_ZONE_X
 
-        if role == ROLE_GK:
-            return SUBGOAL_ZONAL_MARKING
+        if ball_in_box and role != ROLE_GK:
+            return SUBGOAL_CLEARANCE
 
-        # Defensive roles: CB, LB, RB
-        if role in (ROLE_CB, ROLE_LB, ROLE_RB):
-            if ball_in_box:
-                return SUBGOAL_CLEARANCE
-            if macro_strategy in (STRATEGY_HIGH_PRESSING, STRATEGY_COUNTER_ATTACK):
-                return SUBGOAL_ZONAL_MARKING
-            return SUBGOAL_BUILD_UP
-
-        # Midfield roles: DM, CM, AM  (obs101 fix 2026-10-16: pressing used to
-        # map to CLEARANCE — midfielders retreated for ~91% of the game
-        # (no possession) and possession stayed at 9%.  Now: contest the ball
-        # when pressing, circulate it when we have it, clear only near our box.)
-        if role in (ROLE_DM, ROLE_CM, ROLE_AM):
-            if ball_in_box:
-                return SUBGOAL_CLEARANCE
-            if macro_strategy == STRATEGY_HIGH_PRESSING:
-                return SUBGOAL_MAN_MARKING
-            return SUBGOAL_BUILD_UP
-
-        # Attack roles: LM (wing), RM (wing), CF (center forward)
-        if role in (ROLE_LM, ROLE_RM, ROLE_CF):
-            if macro_strategy in (STRATEGY_HIGH_PRESSING, STRATEGY_COUNTER_ATTACK):
-                if abs(ball_pos[1]) > 0.15:
-                    return SUBGOAL_WING_ATTACK
-                return SUBGOAL_MAN_MARKING
-            return SUBGOAL_BUILD_UP
-
-        return SUBGOAL_BUILD_UP
+        idx = {STRATEGY_HIGH_PRESSING: 0, STRATEGY_COUNTER_ATTACK: 1,
+               STRATEGY_POSSESSION: 2}.get(macro_strategy, 2)
+        return self._ROLE_SUBGOAL.get(role, self._DEFAULT_ROLE_SUBGOAL)[idx]
 
 
 # ---------------------------------------------------------------------------

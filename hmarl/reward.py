@@ -17,7 +17,7 @@ import numpy as np
 from hmarl.env import (
     ROLE_GK, ROLE_CB, ROLE_LB, ROLE_RB, ROLE_DM, ROLE_CM,
     ROLE_LM, ROLE_RM, ROLE_AM, ROLE_CF,
-    get_ball_position, get_player_position, get_distance,
+    get_ball_position, get_player_position, get_distance, get_player_role,
     get_action_category, ACTION_CATEGORIES, role_formation_targets,
 )
 from hmarl.policy import (
@@ -36,34 +36,45 @@ from hmarl.policy import (
 # r_high was 0.001 (flat baseline, no gradient) and r_mid ≡ 0 (get_ppr
 # collapsed to 0 with no completed pass).  Raised r_high 5× and r_mid 5×
 # against a now-bounded [0,1] success-independent PPR path (see get_ppr).
-ALPHA_HIGH = 0.005   # FAI contribution (was 0.001; 2026-10-15)
-ALPHA_MID = 0.01     # forward-pass share (was 0.002; 2026-10-15)
-ALPHA_LOW = 0.001    # RCI contribution (was 0.02)
+ALPHA_HIGH = 2e-5
+ALPHA_MID = 5e-5
+ALPHA_LOW = 1e-5
+# ---------------------------------------------------------------------------
+# 2026-12-18: reward rescaled to the Kurach et al. (2020) CHECKPOINT budget.
+# Their only working shaped reward pays at most +1 for the WHOLE episode --
+# exactly one goal.  Ours was 1-2 orders of magnitude above that (goal 25.0,
+# FAI 0.005/step = 15/episode, GK 0.02/step, win +30), so episode return was
+# dominated by terms that are not football.  New contract:
+#   goal = +1.0, concede = -1.0 (raw SCORING), no terminal win/lose bonus,
+#   and every shaping term bounded so their sum stays within ~1 goal/episode.
+# Per-episode ceiling at 3000 steps: prog <=0.4, formation <=0.44 (team),
+# possession <=0.15 (at 10%), pass 0.05/pass, FAI+PPR+RCI <=0.45, GK <0.1.
+# Do not raise a coefficient without redoing that arithmetic.
+# ---------------------------------------------------------------------------
 # Ball progression dense reward (v3, 2026-10-15): potential-based and
 # ownership-ungated, see BallProgressionTracker docstring.
 # 2026-10-18: φ is two-sided ball_x (the max(0,·) gate tried on leg 5 died
 # instantly — see BallProgressionTracker.update).  Bound rule: a full episode
 # of forward grinding must not out-earn one goal.  Max |φ| swing per episode is
-# the pitch length 2.0, GOAL_REWARD*GAME_SCALE = 25.0, so 3.0 caps grinding at
-# ≈6.0 (for the whole episode) vs a 25.0 goal — strong but unfarmable.
-ALPHA_PROG = 3.0    # (was 0.05; 2026-10-16 obs101: territory fights must pay,
-                     # v3 potential term nets ~0/ep but its per-step variance
-                     # is the only always-on dense gradient — 3x amplification)
+# the pitch length 2.0, so 0.2 caps grinding at 0.4 against a 1.0 goal.
+ALPHA_PROG = 0.2
 
 # Scale raw GRF game reward (±1 per goal).
 # obs101 (2026-10-16): previously concede -10/goal (scaled) vs win +10 once —
 # the dominant gradient was "never concede" -> passive defense (poss 9%,
 # ball_x -0.42, GF 0/250).  Now concede -2.5/goal and win +30 so an attacking
 # game can out-earn the concede penalty.
-GAME_SCALE = 5.0
+GAME_SCALE = 1.0
 
-# Game reward modifiers (scale from +1/-1 to meaningful values)
-GAME_WIN = +30.0     # (was +10.0; obs101: win must outweigh concede drain)
+# 2026-12-18: terminal win/lose bonus removed.  With symmetric ±1 per goal the
+# outcome is already in the sum; the +30/-15 pair was the term that made
+# "never concede" pay more than "score" -> passive defence (poss 9%, GF 0).
+GAME_WIN = 0.0
 GAME_DRAW = 0.0
-GAME_LOSE = -15.0
+GAME_LOSE = 0.0
 
-# Concede penalty: per goal against during episode
-CONCEDE_PENALTY = -1.5   # 2026-12-08: -0.5 -> -1.5 (scaled -7.5/goal).
+# Concede penalty: per goal against during episode (raw SCORING symmetry)
+CONCEDE_PENALTY = -1.0
 # At -2.5/goal a conceded goal cost 10% of a scored goal (25.0), so defence
 # had almost no weight while the team already conceded 9.3 goals/ep.  -7.5
 # keeps one goal scored (25.0) clearly worth 3.3 conceded goals.
@@ -79,7 +90,7 @@ CONCEDE_PENALTY = -1.5   # 2026-12-08: -0.5 -> -1.5 (scaled -7.5/goal).
 # conceded-goal drain (−20/ep) plus the terminal loss (−15/ep) still dominated
 # every attack-side signal, and obs104 scored 0 goals in 100 episodes.  A goal
 # must now clearly outweigh the retentional cost of getting into position.
-GOAL_REWARD = 5.0
+GOAL_REWARD = 1.0
 
 # Maximum possible deviation (diagonal of the pitch)
 D_MAX = 2.24  # sqrt(2^2 + 1.2^2) ≈ 2.33, use 2.24 as practical max
@@ -93,7 +104,7 @@ PROG_CLIP = 0.1
 # a soft rectangular boundary.
 GK_BOX_X = -0.7
 GK_BOX_Y = 0.26
-ALPHA_GK = 0.02   # per-step penalty weight (was 0.3)
+ALPHA_GK = 0.0005   # per-step penalty weight (bounded <0.1/episode)
 
 # --- 2026-12-08 (sidang fix bundle) -------------------------------------
 # Diagnosis from dumps_fix1m (1M steps, mask + ent_coef 0.03): mode collapse
@@ -102,8 +113,8 @@ ALPHA_GK = 0.02   # per-step penalty weight (was 0.3)
 # against 9.3/ep, goals for 0.  Reading: without the ball neither attack nor
 # defence can be learned, and nothing in the reward made holding the ball or
 # completing a pass pay.
-ALPHA_POSS = 0.05    # per-step bonus while our team owns the ball
-PASS_BONUS = 1.0     # per completed pass (delta of successful_passes)
+ALPHA_POSS = 0.0001   # per-step bonus while our team owns the ball (<=0.15/ep at 10% poss)
+PASS_BONUS = 0.02     # per progressive pass; hard-capped below
 
 # 2026-12-15: per-agent formation potential shaping.  The per-agent FAI/RCI
 # terms above were scaled by 1/N to keep the team total unchanged, which left
@@ -114,8 +125,12 @@ PASS_BONUS = 1.0     # per completed pass (delta of successful_passes)
 # D_MAX, r_i = ALPHA_FORM * (phi_i(t+1) - phi_i(t)).  Bounded per episode by
 # ALPHA_FORM * 2 (|phi| <= 1), cannot be farmed, and the optimum is unchanged
 # under gamma=1 (Ng et al. 1999).
-ALPHA_FORM = 10.0
+ALPHA_FORM = 0.01
 FORM_CLIP = 0.15     # per-step clip on delta-phi
+
+# Hard per-episode cap on the pass bonus: many short passes would otherwise
+# out-earn a goal.  Once the episode has paid this much, pass rewards stop.
+PASS_BONUS_CAP = 0.2
 
 
 
@@ -246,6 +261,11 @@ class PassTracker:
         self._prev_owned_player = -1
         self.last_passer = -1
         self.last_receiver = -1
+        # reward-side bookkeeping (must be cleared, or a new episode inherits
+        # the previous pass count / spent bonus budget)
+        self._paid_success = 0
+        self._paid_progressive = 0
+        self._pass_bonus_spent = 0.0
 
     def update(self, game_state: Dict, prev_game_state: Dict = None):
         """Update pass tracking with current game state.
@@ -468,9 +488,14 @@ def compute_hierarchical_reward(
     if ball_progression_tracker is not None:
         r_progression = ball_progression_tracker.update(game_state)
 
-    # GK positional penalty: linear penalty when GK (player 0) leaves the box
+    # GK positional penalty: linear penalty when the GK leaves the box.
+    # 2026-12-18: gate on the ROLE, not on index 0.  In the academy curriculum
+    # the single controlled player IS index 0, so a hard-coded index 0 made
+    # every forward run by the striker pay the keeper penalty: the agent that
+    # was supposed to learn "run and score" learned to stand still and scored
+    # 2 goals in 350 episodes while a RANDOM policy scores 2 in 6.
     r_gk = 0.0
-    if enable_gk_penalty:
+    if enable_gk_penalty and num_agents >= 11 and get_player_role(game_state, 'left', 0) == ROLE_GK:
         gk_pos = get_player_position(game_state, 'left', 0)
         overshoot_x = max(0.0, gk_pos[0] - GK_BOX_X)          # too far forward
         overshoot_y = max(0.0, abs(gk_pos[1]) - GK_BOX_Y)      # too far sideways
@@ -528,18 +553,26 @@ def compute_hierarchical_reward(
         per_agent += _rf
         r_form = float(np.mean(_rf))
 
-    # Completed-pass bonus: credited to passer and receiver (per-agent)
+    # Completed-pass bonus: credited to passer and receiver (per-agent).
+    # 2026-12-18: progressive passes only, and the team total is capped at
+    # PASS_BONUS_CAP per episode so short-pass farming cannot out-earn a goal.
     r_pass = 0.0
     if enable_ppr:
         _paid = getattr(pass_tracker, '_paid_success', 0)
         _new = pass_tracker.successful_passes - _paid
-        if _new > 0:
-            r_pass = PASS_BONUS * _new
+        _paid_prog = getattr(pass_tracker, '_paid_progressive', 0)
+        _new_prog = max(0, pass_tracker.progressive_passes - _paid_prog)
+        _spent = getattr(pass_tracker, '_pass_bonus_spent', 0.0)
+        _pay = min(PASS_BONUS * _new_prog, max(0.0, PASS_BONUS_CAP - _spent))
+        if _pay > 0:
+            r_pass = _pay
             for _idx in (getattr(pass_tracker, 'last_passer', -1),
                          getattr(pass_tracker, 'last_receiver', -1)):
                 if 0 <= _idx < num_agents:
-                    per_agent[_idx] += PASS_BONUS * _new
+                    per_agent[_idx] += _pay
+            pass_tracker._pass_bonus_spent = _spent + _pay
         pass_tracker._paid_success = pass_tracker.successful_passes
+        pass_tracker._paid_progressive = pass_tracker.progressive_passes
 
     total = float(per_agent.sum())
 

@@ -216,6 +216,13 @@ def create_raw_env(
         render=render,
         rewards=rewards,
     )
+    # 2026-12-18: academy scenarios (single controlled player) are wrapped by
+    # gfootball's own single-agent wrappers, which still return the 4-tuple
+    # (obs, reward, done, info).  gym 0.26's Wrapper.step hard-unpacks five
+    # values, so stepping the academy env raised
+    # "not enough values to unpack (expected 5, got 4)".  11v11 happens to
+    # return five natively, which is why this only shows up on the curriculum.
+    env = _patch_grf_env(env)
     _open_envs.add(env)
     return env
 
