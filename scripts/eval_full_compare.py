@@ -26,7 +26,7 @@ from hmarl.utils import extract_obs_vector, EPISODE_MAX_STEPS
 DEVICE = 'cpu'
 
 
-def run_episode(model, env, n_agents, mode, rng, flat=False):
+def run_episode(model, env, n_agents, mode, rng, flat=False, macro_fixed=None):
     res = env.reset()
     obs_raw = res[0] if isinstance(res, tuple) else res
     gs = extract_game_state(obs_raw)
@@ -61,7 +61,8 @@ def run_episode(model, env, n_agents, mode, rng, flat=False):
                     continue
                 if step % 25 == 0:
                     logits, _ = model.high(g_t)
-                    macro = int(logits.argmax(dim=-1).item())
+                    macro = (macro_fixed if macro_fixed is not None
+                             else int(logits.argmax(dim=-1).item()))
                 if step % 5 == 0:
                     logits, _ = model.mid(g_t.repeat(n_agents, 1),
                                           torch.LongTensor(roles),
@@ -87,7 +88,7 @@ def run_episode(model, env, n_agents, mode, rng, flat=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--checkpoint', required=True)
+    ap.add_argument('--checkpoint', default=None)
     ap.add_argument('--episodes', type=int, default=20)
     ap.add_argument('--scenario', default='11_vs_11_easy_stochastic')
     ap.add_argument('--num-agents', type=int, default=11)
@@ -95,12 +96,22 @@ def main():
     ap.add_argument('--out', default=None)
     ap.add_argument('--seed', type=int, default=99)
     ap.add_argument('--flat', action='store_true', help='paksa macro=0 dan sub-goal=0 (ablasi)')
+    ap.add_argument('--macro-fixed', type=int, default=None,
+                    help='bekukan strategi level tinggi pada indeks ini (uji kontribusi H)')
+    ap.add_argument('--init-random', action='store_true',
+                    help='evaluasi bobot inisialisasi, tanpa memuat checkpoint')
     args = ap.parse_args()
 
-    ck = torch.load(args.checkpoint, map_location=DEVICE)
-    model = FullHMARL(n_macro=ck['args'].get('k_macro', 6),
-                      n_sub=ck['args'].get('k_sub', 6))
-    model.load_state_dict(ck['model'])
+    if args.init_random:
+        torch.manual_seed(args.seed)
+        model = FullHMARL(n_macro=6, n_sub=6)
+    else:
+        if not args.checkpoint:
+            ap.error('--checkpoint wajib kecuali dengan --init-random')
+        ck = torch.load(args.checkpoint, map_location=DEVICE)
+        model = FullHMARL(n_macro=ck['args'].get('k_macro', 6),
+                          n_sub=ck['args'].get('k_sub', 6))
+        model.load_state_dict(ck['model'])
     model.eval()
     rng = np.random.default_rng(args.seed)
 
@@ -108,7 +119,8 @@ def main():
                          rewards='scoring')
     res = {}
     for mode in args.modes.split(','):
-        rows = [run_episode(model, env, args.num_agents, mode, rng, flat=args.flat)
+        rows = [run_episode(model, env, args.num_agents, mode, rng, flat=args.flat,
+                            macro_fixed=args.macro_fixed)
                 for _ in range(args.episodes)]
         agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
         agg['gd_total'] = int(sum(r['gd'] for r in rows))
