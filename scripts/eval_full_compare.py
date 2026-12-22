@@ -26,7 +26,8 @@ from hmarl.utils import extract_obs_vector, EPISODE_MAX_STEPS
 DEVICE = 'cpu'
 
 
-def run_episode(model, env, n_agents, mode, rng, flat=False, macro_fixed=None):
+def run_episode(model, env, n_agents, mode, rng, flat=False, macro_fixed=None,
+                random_subgoal=False):
     res = env.reset()
     obs_raw = res[0] if isinstance(res, tuple) else res
     gs = extract_game_state(obs_raw)
@@ -68,6 +69,8 @@ def run_episode(model, env, n_agents, mode, rng, flat=False, macro_fixed=None):
                                           torch.LongTensor(roles),
                                           torch.LongTensor([macro] * n_agents))
                     subs = [int(x) for x in logits.argmax(dim=-1).tolist()]
+                    if random_subgoal:
+                        subs = [int(x) for x in rng.integers(0, model.n_sub, n_agents)]
                 logits, _ = model.low(torch.FloatTensor(obs_vecs),
                                       torch.LongTensor(subs),
                                       g_t.repeat(n_agents, 1),
@@ -98,6 +101,8 @@ def main():
     ap.add_argument('--flat', action='store_true', help='paksa macro=0 dan sub-goal=0 (ablasi)')
     ap.add_argument('--macro-fixed', type=int, default=None,
                     help='bekukan strategi level tinggi pada indeks ini (uji kontribusi H)')
+    ap.add_argument('--random-subgoal', action='store_true',
+                    help='ganti keluaran level menengah dengan sub-tujuan acak (ablasi)')
     ap.add_argument('--init-random', action='store_true',
                     help='evaluasi bobot inisialisasi, tanpa memuat checkpoint')
     args = ap.parse_args()
@@ -120,7 +125,8 @@ def main():
     res = {}
     for mode in args.modes.split(','):
         rows = [run_episode(model, env, args.num_agents, mode, rng, flat=args.flat,
-                            macro_fixed=args.macro_fixed)
+                            macro_fixed=args.macro_fixed,
+                            random_subgoal=args.random_subgoal)
                 for _ in range(args.episodes)]
         agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
         agg['gd_total'] = int(sum(r['gd'] for r in rows))

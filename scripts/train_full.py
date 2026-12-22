@@ -63,6 +63,8 @@ def main():
     ap.add_argument('--flat', action='store_true',
                     help='ablasi: hierarki dimatikan (macro=0, sub-goal=0 konstan); '
                          'hanya level rendah yang belajar, reward dan obs identik')
+    ap.add_argument('--random-subgoal', action='store_true',
+                    help='ganti keluaran level menengah dengan sub-tujuan acak (ablasi)')
     ap.add_argument('--no-termination', action='store_true',
                     help='matikan terminasi option saat penguasaan bola berubah')
     ap.add_argument('--update-every', type=int, default=5,
@@ -194,6 +196,9 @@ def main():
                     sub = dist.sample()
                     lp = dist.log_prob(sub)
                     subgoals = [int(s) for s in sub.tolist()]
+                    if args.random_subgoal:
+                        subgoals = [int(x) for x in
+                                    np.random.randint(0, n_sub, size=n_agents)]
                     for s in subgoals:
                         sub_hist[s] += 1
                 _cnt = np.bincount(np.asarray(subgoals, dtype=int),
