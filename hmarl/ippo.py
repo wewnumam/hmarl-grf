@@ -23,21 +23,28 @@ import torch.nn as nn
 import torch.optim as optim
 
 from hmarl.utils import set_seed, extract_obs_vector, quick_eval, load_ckpt, OBS_DIM
-from hmarl.env import create_raw_env, NUM_AGENTS, extract_game_state
+from hmarl.env import (create_raw_env, NUM_AGENTS, extract_game_state,
+                       get_action_mask, get_ball_position)
 
 HIDDEN_DIM = 256
 ACTION_SPACE_SIZE = 19
-GAMMA = 1.0           # Song et al. (2024): gamma=1 most stable for 11v11
+GAMMA = 0.99          # setara HMARL (train_full.py)
 GAE_LAMBDA = 0.95
 CLIP_RANGE = 0.2
 ENT_COEF = 0.01
 VF_COEF = 0.5
-MINIBATCH_SIZE = 64
+MINIBATCH_SIZE = 256
 NUM_EPOCHS = 4
 TOTAL_TIMESTEPS = 3_000_000
 LOG_FREQ = 50              # Print progress every N episodes
 EPISODE_MAX_STEPS = 3000
 LEARNING_RATE = 3e-4
+
+# Kondisi yang disamakan dengan HMARL (Bab 4, Tabel kesetaraan):
+# skenario, reward (scoring+checkpoints+potensial), mask aksi legal, anggaran.
+SCENARIO = '11_vs_11_easy_stochastic'
+POTENTIAL_WEIGHT = 1.0
+POTENTIAL_CLIP = 0.05
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -68,8 +75,10 @@ class FlatActorCritic(nn.Module):
         x = self.shared(obs)
         return self.policy_head(x), self.value_head(x)
 
-    def get_action_and_value(self, obs, action=None):
+    def get_action_and_value(self, obs, action=None, legal=None):
         logits, value = self.forward(obs)
+        if legal is not None:
+            logits = logits.masked_fill(~legal, -1e9)
         dist = torch.distributions.Categorical(logits=logits)
         if action is None:
             action = dist.sample()
@@ -86,6 +95,7 @@ class IPPORolloutBuffer:
         self.rewards = []
         self.values = []
         self.dones = []
+        self.legal = []
 
     def reset(self):
         self.obs.clear()
@@ -94,14 +104,16 @@ class IPPORolloutBuffer:
         self.rewards.clear()
         self.values.clear()
         self.dones.clear()
+        self.legal.clear()
 
-    def add(self, obs, action, log_prob, reward, value, done):
+    def add(self, obs, action, log_prob, reward, value, done, legal=None):
         self.obs.append(obs)
         self.actions.append(action)
         self.log_probs.append(log_prob)
         self.rewards.append(reward)
         self.values.append(value)
         self.dones.append(done)
+        self.legal.append(legal)
 
     def compute_gae(self, last_value, gamma=GAMMA, lam=GAE_LAMBDA):
         T = len(self.rewards)
@@ -127,18 +139,30 @@ class IPPORolloutBuffer:
                 'log_probs_old': torch.FloatTensor([self.log_probs[i] for i in idx]).to(DEVICE),
                 'advantages': torch.FloatTensor([self.advantages[i] for i in idx]).to(DEVICE),
                 'returns': torch.FloatTensor([self.returns[i] for i in idx]).to(DEVICE),
+                'legal': (None if self.legal[0] is None else
+                          torch.BoolTensor(np.stack([self.legal[i] for i in idx])).to(DEVICE)),
             }
 
 
 class IPPOTrainer:
     """Independent PPO: trains one shared policy for all agents (flat)."""
 
-    def __init__(self, total_timesteps=TOTAL_TIMESTEPS, log_dir="dumps", render=False):
+    def __init__(self, total_timesteps=TOTAL_TIMESTEPS, log_dir="dumps", render=False,
+                 scenario=SCENARIO, use_mask=True, potential_weight=POTENTIAL_WEIGHT,
+                 gamma=GAMMA, minibatch=MINIBATCH_SIZE, ent_coef=ENT_COEF):
         self.total_timesteps = total_timesteps
         self.log_dir = log_dir
         self.render = render
+        self.scenario = scenario
+        self.use_mask = use_mask
+        self.potential_weight = potential_weight
+        self.gamma = gamma
+        self.minibatch = minibatch
+        self.ent_coef = ent_coef
+        self.episode_log = []
 
-        self.env = create_raw_env(render=render)
+        self.env = create_raw_env(env_name=scenario, num_agents=NUM_AGENTS,
+                                  rewards='scoring,checkpoints', render=render)
         self.policy = FlatActorCritic().to(DEVICE)
         self.optimizer = optim.Adam(self.policy.parameters(), lr=LEARNING_RATE, eps=1e-5)
         self.buffer = IPPORolloutBuffer()
@@ -160,18 +184,22 @@ class IPPOTrainer:
             episode_reward = 0.0
             done = False
             step = 0
+            prev_phi = get_ball_position(game_state)[0]
 
             # Collect transitions for all agents
             agent_transitions = {i: [] for i in range(NUM_AGENTS)}
 
             while not done and step < EPISODE_MAX_STEPS:
                 joint_actions = []
+                mask = get_action_mask(game_state) if self.use_mask else None
+                legal = None if mask is None else torch.from_numpy(mask).to(DEVICE)
                 for i in range(NUM_AGENTS):
                     obs_vec = extract_obs_vector(game_state, i)
                     obs_t = torch.FloatTensor(obs_vec).unsqueeze(0).to(DEVICE)
 
                     with torch.no_grad():
-                        action, log_prob, _, value = self.policy.get_action_and_value(obs_t)
+                        action, log_prob, _, value = self.policy.get_action_and_value(
+                            obs_t, legal=legal)
 
                     a = action.item()
                     lp = log_prob.item()
@@ -186,16 +214,27 @@ class IPPOTrainer:
                     done = terminated or truncated
                 else:
                     obs_raw_new, reward, done, info = step_result
-                team_reward = float(np.sum(reward))
+                r_vec = np.atleast_1d(np.asarray(reward, dtype=float))
+                if r_vec.size == 1:
+                    r_vec = np.full(NUM_AGENTS, float(r_vec[0]))
+                r_vec = r_vec[:NUM_AGENTS]
+                team_reward = float(np.sum(r_vec))
                 obs_raw = obs_raw_new
                 game_state = extract_game_state(obs_raw)
+
+                # Kredit per agen, sama dengan level rendah HMARL:
+                # r_i = r_GRF_i + weight*clip(phi' - phi; +-0.05)/N
+                phi_now = get_ball_position(game_state)[0]
+                d_phi = float(np.clip(phi_now - prev_phi, -POTENTIAL_CLIP, POTENTIAL_CLIP))
+                prev_phi = phi_now
+                shap = self.potential_weight * d_phi / NUM_AGENTS
 
                 for i in range(NUM_AGENTS):
                     obs_vec, a, lp, v = agent_transitions[i][-1]
                     self.buffer.add(
                         obs_vec, a, lp,
-                        team_reward / NUM_AGENTS,
-                        v, float(done),
+                        float(r_vec[i]) + shap,
+                        v, float(done), legal,
                     )
 
                 episode_reward += team_reward
@@ -208,8 +247,17 @@ class IPPOTrainer:
                 _, _, _, last_val = self.policy.get_action_and_value(last_obs)
                 last_value = last_val.item()
 
-            self.buffer.compute_gae(last_value)
+            self.buffer.compute_gae(last_value, gamma=self.gamma)
             self._ppo_update()
+
+            score = game_state.get('score', [0, 0])
+            self.episode_log.append({
+                'episode': self.episode_count + 1,
+                'steps': self.global_step,
+                'reward': float(episode_reward),
+                'goals_for': int(score[0]) if len(score) > 0 else 0,
+                'goals_against': int(score[1]) if len(score) > 1 else 0,
+            })
 
             self.episode_count += 1
             if self.episode_count % LOG_FREQ == 0:
@@ -237,28 +285,37 @@ class IPPOTrainer:
                 )
 
         self._save()
+        import json
+        with open(os.path.join(self.log_dir, 'training_log.json'), 'w') as f:
+            json.dump({'algo': 'ippo', 'scenario': self.scenario,
+                       'gamma': self.gamma, 'minibatch': self.minibatch,
+                       'ent_coef': self.ent_coef, 'use_mask': self.use_mask,
+                       'potential_weight': self.potential_weight,
+                       'episodes': self.episode_log}, f)
         print(f"\nIPPO Training complete. ({time.time()-start:.1f}s)")
 
     def _ppo_update(self):
         self.policy.train()
         for _ in range(NUM_EPOCHS):
-            for batch in self.buffer.get_batches():
+            for batch in self.buffer.get_batches(bs=self.minibatch):
                 obs = batch['obs']
                 actions = batch['actions']
                 old_lp = batch['log_probs_old']
                 adv = batch['advantages']
                 returns = batch['returns']
+                legal = batch.get('legal')
 
                 adv = (adv - adv.mean()) / (adv.std() + 1e-8)
 
-                _, new_lp, entropy, values = self.policy.get_action_and_value(obs, actions)
+                _, new_lp, entropy, values = self.policy.get_action_and_value(
+                    obs, actions, legal=legal)
 
                 ratio = torch.exp(new_lp - old_lp)
                 s1 = ratio * adv
                 s2 = torch.clamp(ratio, 1 - CLIP_RANGE, 1 + CLIP_RANGE) * adv
                 pg_loss = -torch.min(s1, s2).mean()
                 v_loss = nn.MSELoss()(values, returns)
-                loss = pg_loss + VF_COEF * v_loss - ENT_COEF * entropy.mean()
+                loss = pg_loss + VF_COEF * v_loss - self.ent_coef * entropy.mean()
 
                 self.optimizer.zero_grad()
                 loss.backward()
@@ -299,6 +356,14 @@ if __name__ == "__main__":
                         help="Resume from checkpoint (.pt file)")
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed for reproducibility")
+    parser.add_argument("--scenario", type=str, default=SCENARIO)
+    parser.add_argument("--gamma", type=float, default=GAMMA)
+    parser.add_argument("--minibatch", type=int, default=MINIBATCH_SIZE)
+    parser.add_argument("--ent-coef", type=float, default=ENT_COEF)
+    parser.add_argument("--potential-weight", type=float, default=POTENTIAL_WEIGHT,
+                        help="0 = tanpa shaping potensial")
+    parser.add_argument("--no-mask", action="store_true",
+                        help="matikan mask aksi legal (default: mask aktif)")
     args = parser.parse_args()
 
     set_seed(args.seed)
@@ -306,6 +371,12 @@ if __name__ == "__main__":
         total_timesteps=args.timesteps,
         log_dir=args.log_dir,
         render=args.render,
+        scenario=args.scenario,
+        use_mask=not args.no_mask,
+        potential_weight=args.potential_weight,
+        gamma=args.gamma,
+        minibatch=args.minibatch,
+        ent_coef=args.ent_coef,
     )
     if args.resume:
         trainer.load(args.resume)
