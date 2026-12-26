@@ -149,6 +149,7 @@ def main():
             "ball_owned_team": int(new_state.get("ball_owned_team", -1)),
             "ball_owned_player": int(new_state.get("ball_owned_player", -1)),
             "left_team": [[float(x), float(y)] for x, y in new_state.get("left_team", [])],
+            "roles": [int(r) for r in list(new_state.get("left_team_roles", []))[:11]],
             "right_team": [[float(x), float(y)] for x, y in new_state.get("right_team", [])],
         })
 
