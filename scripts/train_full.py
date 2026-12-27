@@ -16,6 +16,7 @@ import time
 
 import numpy as np
 import torch
+torch.set_num_threads(1)   # 4 parallel training processes on 4 vCPU; avoid thread thrash
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -67,6 +68,9 @@ def main():
                     help='ganti keluaran level menengah dengan sub-tujuan acak (ablasi)')
     ap.add_argument('--no-termination', action='store_true',
                     help='matikan terminasi option saat penguasaan bola berubah')
+    ap.add_argument('--const-macro', type=int, default=-1,
+                    help='ablasi: level tinggi konstan (macro dipatok ke indeks ini dan '
+                         'level tinggi tidak dilatih)')
     ap.add_argument('--update-every', type=int, default=5,
                     help='accumulate N episode buffers before one PPO update; the high level has only 60 decisions per episode so per-episode updates are too noisy (entropy collapse observed 2026-12-16)')
     args = ap.parse_args()
@@ -167,8 +171,9 @@ def main():
             # state that no longer holds.  Measured 2026-12-16: mean possession
             # spell was 3.6 steps vs K_H=50, i.e. one macro-goal spanned ~15
             # turnovers.
-            _need_high = (step % args.k_high == 0) or (
-                _poss_changed and not args.no_termination)
+            _need_high = (args.const_macro < 0) and (
+                (step % args.k_high == 0) or
+                (_poss_changed and not args.no_termination))
             if _need_high and not args.flat:
                 if step > 0:
                     buf_h.end()
@@ -180,6 +185,11 @@ def main():
                     macro_v = float(v.item())
                 buf_h.begin({'g': g_t.astype(np.float32)}, macro, macro_lp, macro_v)
                 macro_hist[macro] += 1
+
+            if args.const_macro >= 0:
+                macro = int(args.const_macro)
+                macro_hist[macro] += 1
+                macro_lp = 0.0
 
             # ---- mid level decision (clock OR possession change, per agent) ----
             _need_mid = (step % args.k_mid == 0) or (
@@ -289,8 +299,11 @@ def main():
 
         st_h = st_m = st_l = {}
         if episode % args.update_every == 0:
-            st_h = ppo_update_level(opt_h, model.high.parameters(), buf_h, forward_high,
-                                    ent_coef=args.ent_high, device=DEVICE)
+            if args.const_macro < 0 or args.flat:
+                st_h = ppo_update_level(opt_h, model.high.parameters(), buf_h, forward_high,
+                                        ent_coef=args.ent_high, device=DEVICE)
+            else:
+                st_h = {}
             st_m = ppo_update_level(opt_m, model.mid.parameters(), buf_m, forward_mid,
                                     ent_coef=args.ent_mid, device=DEVICE)
             st_l = ppo_update_level(opt_l, model.low.parameters(), buf_l, forward_low,

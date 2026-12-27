@@ -102,3 +102,41 @@ Diagnostics: `scripts/probe_gk.py`, `probe_shot_path.py`, `probe_gradient.py`,
   comparison: measured throughput is ~0.7 CPU steps/s, i.e. ~41 h per 100k-step
   seed, which makes a 4-seed battery infeasible. BAB VI/VII state this
   explicitly.
+
+## 6. Pod path for the reported (Dec 2026) numbers
+
+The numbers currently in the thesis come from these archives under
+`eksperimen_2026-12/`; each folder has its own `README.md` mapping run → file.
+
+| what | archive |
+|---|---|
+| reported 3-level design, training curve (BAB_6 §6.1.1) | `seed7/dumps_full3m_repro/training_log.json` (seed 42, 3M, from scratch) |
+| reported design, greedy eval n=20 (BAB_6 Table 6.3) | `eval_acad11b_n20.json` (checkpoint `checkpoints_acad11b`), `eval_flat_n20.json` (`checkpoints_flat3m`), `eval_acad11b_s7_n20.json` (seed 7), `eval_flatwarm_s{42,7}_n20.json` |
+| 2×2 factorial | `gated_vs_flat/`, `ckpt_factorial/`, `seed7/`, `seed3/` |
+| RCI* cross-seed / fixed references, n=80 → n=200 | `rci_crossref_2026-12-26/` (`report.json`, `report_n160.json`, `report_n200.json`) |
+| mechanism ablations (constant high level, option termination off) | `ablasi_mekanisme_2026-12-27/` |
+| main design seed 7 + flat arm with matched warm start (2 seeds) | `flatwarm_2026-12-27/` |
+
+Environment used for the Dec 2026 runs (no Docker): `scripts/pod_install.sh`
+(Ubuntu 22.04, Python 3.10, gym 0.26.2, NumPy 2.2.6, gfootball 2.10.2 from
+sdist, torch CPU), 4 vCPU. Re-running:
+
+```bash
+bash scripts/pod_install.sh                       # ~15-20 min, ends with INSTALL DONE rc=0
+# training (args are also stored under "args" in every training_log.json)
+python3 -u scripts/train_full.py --timesteps 3000000 \
+  --scenario 11_vs_11_easy_stochastic --num-agents 11 --seed 42 \
+  --k-high 25 --k-mid 5 --k-macro 6 --k-sub 6 --lr 1e-4 \
+  --ent-high 0.05 --ent-mid 0.03 --ent-low 0.01 --update-every 5 \
+  --log-dir dumps_repro --model-dir checkpoints_repro
+# greedy eval, protocol of Table 6.3
+python3 -u scripts/eval_full_compare.py --checkpoint checkpoints_repro/hmarl_full.pt \
+  --episodes 20 --seed 99 --modes learned,random --out eval_repro_n20.json
+# RCI* battery
+python3 -u scripts/eval_rci_crossref.py collect --arm learned --seed 7 --episodes 200 --out-dir DIR
+python3 -u scripts/eval_rci_crossref.py score --dir DIR --out DIR/report.json
+```
+
+Parallelism notes: `train_full.py` sets `torch.set_num_threads(1)`; with three
+3M runs on 4 vCPU expect 80–120 steps/s each (~7–10 h). Also set
+`OMP_NUM_THREADS=1` when launching waves from a shell script.
