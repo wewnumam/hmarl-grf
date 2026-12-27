@@ -21,7 +21,7 @@ from hmarl.env import (
     create_raw_env, extract_game_state, get_action_mask, get_ball_position,
 )
 from hmarl.full_hmarl import FullHMARL, OBS_DIM, NUM_ROLES
-from hmarl.utils import extract_obs_vector, EPISODE_MAX_STEPS
+from hmarl.utils import extract_obs_vector, EPISODE_MAX_STEPS, set_seed
 
 DEVICE = 'cpu'
 
@@ -118,6 +118,7 @@ def main():
                           n_sub=ck['args'].get('k_sub', 6))
         model.load_state_dict(ck['model'])
     model.eval()
+    set_seed(args.seed)   # env reset (GRF) memakai np.random global; tanpa ini episode tidak dapat diulang
     rng = np.random.default_rng(args.seed)
 
     env = create_raw_env(env_name=args.scenario, num_agents=args.num_agents,
@@ -133,6 +134,9 @@ def main():
         agg['ga_total'] = int(sum(r['ga'] for r in rows))
         agg['gf_total'] = int(sum(r['gf'] for r in rows))
         agg['n'] = len(rows)
+        agg['per_episode'] = {'gd': [float(r['gd']) for r in rows],
+                              'ga': [float(r['ga']) for r in rows],
+                              'gf': [float(r['gf']) for r in rows]}
         res[mode] = agg
         print(f"[{mode:8s}] n={len(rows)} GF={agg['gf_total']} GA={agg['ga_total']} "
               f"GD={agg['gd_total']:+d} GD/ep={agg['gd']:+.2f} poss={agg['poss']:.3f} "

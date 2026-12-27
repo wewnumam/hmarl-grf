@@ -111,7 +111,8 @@ The numbers currently in the thesis come from these archives under
 | what | archive |
 |---|---|
 | reported 3-level design, training curve (BAB_6 §6.1.1) | `seed7/dumps_full3m_repro/training_log.json` (seed 42, 3M, from scratch) |
-| reported design, greedy eval n=20 (BAB_6 Table 6.3) | `eval_acad11b_n20.json` (checkpoint `checkpoints_acad11b`), `eval_flat_n20.json` (`checkpoints_flat3m`), `eval_acad11b_s7_n20.json` (seed 7), `eval_flatwarm_s{42,7}_n20.json` |
+| greedy eval replication, 3 seeds x 20 ep, seeded env + per-episode GD (BAB_6 Table 6.3) | `evalreplikasi_2026-12-27/` (+ `summary_ci.json`) |
+| reported design, greedy eval n=20, unseeded (BAB_6 Table 6.3 archive rows) | `eval_acad11b_n20.json` (checkpoint `checkpoints_acad11b`), `eval_flat_n20.json` (`checkpoints_flat3m`), `eval_acad11b_s7_n20.json` (seed 7), `eval_flatwarm_s{42,7}_n20.json` |
 | 2×2 factorial | `gated_vs_flat/`, `ckpt_factorial/`, `seed7/`, `seed3/` |
 | RCI* cross-seed / fixed references, n=80 → n=200 | `rci_crossref_2026-12-26/` (`report.json`, `report_n160.json`, `report_n200.json`) |
 | mechanism ablations (constant high level, option termination off) | `ablasi_mekanisme_2026-12-27/` |
