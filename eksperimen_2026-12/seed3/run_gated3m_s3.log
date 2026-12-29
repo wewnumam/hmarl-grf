@@ -1,0 +1,176 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Ablation: FAI=True | PPR=True | RCI=True
+Action mask: True
+HMARL Training | Device: cpu
+Total timesteps: 3,000,000
+Log dir: dumps_gated3m_s3
+Dump every 100000 episodes (max 10 kept)
+============================================================
+[  2.5%] Ep     25 | Step    75000/3,000,000 | AvgR(100):   -10.79 | RCI: 0.823 | FAI: 0.827 | PPR: 0.000 | Cmp: 22.178 | 94.4 steps/s | ETA 08:36:20
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -106.70 | GD: -97
+[  5.0%] Ep     50 | Step   150000/3,000,000 | AvgR(100):   -10.80 | RCI: 0.823 | FAI: 0.826 | PPR: 0.000 | Cmp: 22.025 | 87.1 steps/s | ETA 09:05:04
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -132.00 | GD: -120
+[  7.5%] Ep     75 | Step   225000/3,000,000 | AvgR(100):   -10.88 | RCI: 0.822 | FAI: 0.824 | PPR: 2.000 | Cmp: 21.902 | 88.3 steps/s | ETA 08:44:00
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -45.10 | GD: -41
+[ 10.0%] Ep    100 | Step   300000/3,000,000 | AvgR(100):   -11.11 | RCI: 0.818 | FAI: 0.826 | PPR: 4.000 | Cmp: 21.992 | 89.1 steps/s | ETA 08:24:51
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -237.60 | GD: -216
+[ 12.5%] Ep    125 | Step   375000/3,000,000 | AvgR(100):   -11.17 | RCI: 0.826 | FAI: 0.826 | PPR: 4.000 | Cmp: 22.028 | 88.5 steps/s | ETA 08:14:12
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -97.90 | GD: -89
+[ 15.0%] Ep    150 | Step   450000/3,000,000 | AvgR(100):   -11.07 | RCI: 0.832 | FAI: 0.825 | PPR: 4.000 | Cmp: 22.026 | 82.1 steps/s | ETA 08:37:26
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -209.00 | GD: -190
+[ 17.5%] Ep    175 | Step   525000/3,000,000 | AvgR(100):   -10.77 | RCI: 0.834 | FAI: 0.824 | PPR: 6.000 | Cmp: 22.158 | 82.8 steps/s | ETA 08:17:57
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -155.10 | GD: -141
+[ 20.0%] Ep    200 | Step   600000/3,000,000 | AvgR(100):   -10.69 | RCI: 0.840 | FAI: 0.827 | PPR: 7.000 | Cmp: 22.190 | 84.2 steps/s | ETA 07:55:12
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -101.20 | GD: -92
+[ 22.5%] Ep    225 | Step   675000/3,000,000 | AvgR(100):   -10.50 | RCI: 0.841 | FAI: 0.826 | PPR: 3.000 | Cmp: 22.133 | 85.6 steps/s | ETA 07:32:54
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -180.40 | GD: -164
+[ 25.0%] Ep    250 | Step   750000/3,000,000 | AvgR(100):   -10.55 | RCI: 0.840 | FAI: 0.824 | PPR: 0.000 | Cmp: 22.286 | 86.9 steps/s | ETA 07:11:31
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -114.40 | GD: -104
+[ 27.5%] Ep    275 | Step   825000/3,000,000 | AvgR(100):   -11.08 | RCI: 0.839 | FAI: 0.828 | PPR: 2.000 | Cmp: 22.291 | 88.1 steps/s | ETA 06:51:27
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -102.30 | GD: -93
+[ 30.0%] Ep    300 | Step   900000/3,000,000 | AvgR(100):   -11.00 | RCI: 0.840 | FAI: 0.829 | PPR: 5.333 | Cmp: 22.200 | 89.1 steps/s | ETA 06:32:40
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -107.80 | GD: -98
+[ 32.5%] Ep    325 | Step   975000/3,000,000 | AvgR(100):   -11.14 | RCI: 0.840 | FAI: 0.827 | PPR: 5.333 | Cmp: 22.248 | 90.0 steps/s | ETA 06:15:01
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -81.40 | GD: -74
+[ 35.0%] Ep    350 | Step  1050000/3,000,000 | AvgR(100):   -11.17 | RCI: 0.838 | FAI: 0.828 | PPR: 2.000 | Cmp: 22.381 | 90.7 steps/s | ETA 05:58:08
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -158.40 | GD: -144
+[ 37.5%] Ep    375 | Step  1125000/3,000,000 | AvgR(100):   -10.71 | RCI: 0.839 | FAI: 0.825 | PPR: 6.000 | Cmp: 22.416 | 90.4 steps/s | ETA 05:45:52
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -101.20 | GD: -92
+[ 40.0%] Ep    400 | Step  1200000/3,000,000 | AvgR(100):   -10.57 | RCI: 0.840 | FAI: 0.823 | PPR: 12.000 | Cmp: 22.275 | 91.0 steps/s | ETA 05:29:43
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -105.60 | GD: -96
+[ 42.5%] Ep    425 | Step  1275000/3,000,000 | AvgR(100):   -10.04 | RCI: 0.838 | FAI: 0.821 | PPR: 6.000 | Cmp: 22.417 | 91.5 steps/s | ETA 05:14:04
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -110.00 | GD: -100
+[ 45.0%] Ep    450 | Step  1350000/3,000,000 | AvgR(100):    -9.84 | RCI: 0.839 | FAI: 0.821 | PPR: 0.000 | Cmp: 22.573 | 92.1 steps/s | ETA 04:58:25
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -134.20 | GD: -122
+[ 47.5%] Ep    475 | Step  1425000/3,000,000 | AvgR(100):    -9.90 | RCI: 0.838 | FAI: 0.824 | PPR: 4.000 | Cmp: 22.426 | 92.6 steps/s | ETA 04:43:27
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -108.90 | GD: -99
+[ 50.0%] Ep    500 | Step  1500000/3,000,000 | AvgR(100):   -10.19 | RCI: 0.838 | FAI: 0.828 | PPR: 8.000 | Cmp: 22.345 | 93.1 steps/s | ETA 04:28:38
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -136.40 | GD: -124
+[ 52.5%] Ep    525 | Step  1575000/3,000,000 | AvgR(100):   -11.01 | RCI: 0.836 | FAI: 0.832 | PPR: 10.000 | Cmp: 22.348 | 93.5 steps/s | ETA 04:14:08
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -94.60 | GD: -86
+[ 55.0%] Ep    550 | Step  1650000/3,000,000 | AvgR(100):   -11.28 | RCI: 0.834 | FAI: 0.830 | PPR: 6.000 | Cmp: 22.413 | 93.8 steps/s | ETA 03:59:50
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -101.20 | GD: -92
+[ 57.5%] Ep    575 | Step  1725000/3,000,000 | AvgR(100):   -11.80 | RCI: 0.833 | FAI: 0.832 | PPR: 6.000 | Cmp: 22.425 | 94.0 steps/s | ETA 03:45:57
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -103.40 | GD: -94
+[ 60.0%] Ep    600 | Step  1800000/3,000,000 | AvgR(100):   -11.96 | RCI: 0.832 | FAI: 0.835 | PPR: 13.000 | Cmp: 22.356 | 94.3 steps/s | ETA 03:32:04
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -47.30 | GD: -43
+[ 62.5%] Ep    625 | Step  1875000/3,000,000 | AvgR(100):   -11.92 | RCI: 0.830 | FAI: 0.833 | PPR: 9.000 | Cmp: 22.349 | 94.6 steps/s | ETA 03:18:13
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -47.30 | GD: -43
+[ 65.0%] Ep    650 | Step  1950000/3,000,000 | AvgR(100):   -12.38 | RCI: 0.828 | FAI: 0.834 | PPR: 4.000 | Cmp: 22.356 | 94.4 steps/s | ETA 03:05:18
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: -35.20 | GD: -32
+[ 67.5%] Ep    675 | Step  2025000/3,000,000 | AvgR(100):   -12.61 | RCI: 0.832 | FAI: 0.837 | PPR: 2.000 | Cmp: 22.358 | 94.7 steps/s | ETA 02:51:39
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -79.20 | GD: -72
+[ 70.0%] Ep    700 | Step  2100000/3,000,000 | AvgR(100):   -12.50 | RCI: 0.828 | FAI: 0.828 | PPR: 7.000 | Cmp: 22.206 | 94.9 steps/s | ETA 02:38:05
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -4.40 | GD: -4
+[ 72.5%] Ep    725 | Step  2175000/3,000,000 | AvgR(100):   -12.87 | RCI: 0.817 | FAI: 0.827 | PPR: 15.000 | Cmp: 22.247 | 95.1 steps/s | ETA 02:24:30
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -91.30 | GD: -83
+[ 75.0%] Ep    750 | Step  2250000/3,000,000 | AvgR(100):   -12.52 | RCI: 0.816 | FAI: 0.834 | PPR: 10.000 | Cmp: 22.369 | 95.4 steps/s | ETA 02:11:02
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -107.80 | GD: -98
+[ 77.5%] Ep    775 | Step  2325000/3,000,000 | AvgR(100):   -12.10 | RCI: 0.822 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.267 | 95.6 steps/s | ETA 01:57:43
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -82.50 | GD: -75
+[ 80.0%] Ep    800 | Step  2400000/3,000,000 | AvgR(100):   -12.10 | RCI: 0.826 | FAI: 0.832 | PPR: 4.000 | Cmp: 22.274 | 95.4 steps/s | ETA 01:44:47
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -89.10 | GD: -81
+[ 82.5%] Ep    825 | Step  2475000/3,000,000 | AvgR(100):   -11.50 | RCI: 0.830 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.375 | 95.1 steps/s | ETA 01:31:59
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -57.20 | GD: -52
+[ 85.0%] Ep    850 | Step  2550000/3,000,000 | AvgR(100):   -11.59 | RCI: 0.833 | FAI: 0.828 | PPR: 6.000 | Cmp: 22.428 | 94.9 steps/s | ETA 01:19:00
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -72.60 | GD: -66
+[ 87.5%] Ep    875 | Step  2625000/3,000,000 | AvgR(100):   -12.00 | RCI: 0.833 | FAI: 0.832 | PPR: 4.000 | Cmp: 22.279 | 95.1 steps/s | ETA 01:05:42
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -50.60 | GD: -46
+[ 90.0%] Ep    900 | Step  2700000/3,000,000 | AvgR(100):   -12.31 | RCI: 0.834 | FAI: 0.836 | PPR: 8.000 | Cmp: 22.307 | 95.3 steps/s | ETA 00:52:28
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -88.00 | GD: -80
+[ 92.5%] Ep    925 | Step  2775000/3,000,000 | AvgR(100):   -12.77 | RCI: 0.841 | FAI: 0.834 | PPR: 8.000 | Cmp: 22.532 | 94.7 steps/s | ETA 00:39:35
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -56.10 | GD: -51
+[ 95.0%] Ep    950 | Step  2850000/3,000,000 | AvgR(100):   -12.75 | RCI: 0.843 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.587 | 94.9 steps/s | ETA 00:26:19
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -61.60 | GD: -56
+[ 97.5%] Ep    975 | Step  2925000/3,000,000 | AvgR(100):   -12.29 | RCI: 0.839 | FAI: 0.830 | PPR: 6.000 | Cmp: 22.664 | 95.1 steps/s | ETA 00:13:08
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -56.10 | GD: -51
+[100.0%] Ep   1000 | Step  3000000/3,000,000 | AvgR(100):   -11.84 | RCI: 0.841 | FAI: 0.830 | PPR: 6.000 | Cmp: 22.637 | 95.3 steps/s | ETA 00:00:00
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: -45.10 | GD: -41
+Checkpoint saved: checkpoints_gated3m_s3/hmarl_model.pt
+Run log saved to dumps_gated3m_s3/training_log.json
+
+Training complete. Total time: 31665.4s
+[DONE] target timesteps reached — checkpoint and run log saved

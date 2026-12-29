@@ -1,0 +1,39 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+{
+  "checkpoint": "checkpoints_flat3m_cfg/hmarl_model.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "episodes": 3,
+  "steps": 9000,
+  "probes": 360,
+  "macro_share": {
+    "High Pressing": 0.08044444444444444,
+    "Counter Attack": 0.003777777777777778,
+    "Possession Play": 0.9157777777777778
+  },
+  "subgoal_share": {
+    "0": 0.008101010101010102,
+    "1": 0.7470707070707071,
+    "2": 0.18105050505050505,
+    "3": 0.05438383838383838,
+    "4": 0.009393939393939394
+  },
+  "macro_usage_entropy_norm": 0.27705997046636993,
+  "subgoal_usage_entropy_norm": 0.4774731129155069,
+  "mid_differentiation_entropy_norm": 0.30735767618236004,
+  "jsd_mid_mean": 0.00016729048170556338,
+  "flip_mid_mean": 0.0,
+  "jsd_high_mean": 0.00011081963036643845,
+  "flip_high_mean": 0.0
+}
+CRITERIA {
+  "U1_subgoals_used_gt5pct": 3,
+  "U1_macros_used_gt5pct": 2,
+  "U1_pass": true,
+  "U2_pass": true,
+  "U3_mid_pass": false,
+  "U3_high_pass": false
+}
+written eval_mech_flat3m.json

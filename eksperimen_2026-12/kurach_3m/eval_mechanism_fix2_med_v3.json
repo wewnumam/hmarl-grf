@@ -1,0 +1,34 @@
+{
+  "checkpoint": "checkpoints_fix2_med/hmarl_model.pt",
+  "scenario": "11_vs_11_stochastic",
+  "episodes": 3,
+  "steps": 9000,
+  "probes": 360,
+  "macro_share": {
+    "High Pressing": 0.6022222222222222,
+    "Counter Attack": 0.09133333333333334,
+    "Possession Play": 0.30644444444444446
+  },
+  "subgoal_share": {
+    "0": 0.07741414141414141,
+    "1": 0.2577474747474747,
+    "2": 0.18782828282828282,
+    "3": 0.32751515151515154,
+    "4": 0.1494949494949495
+  },
+  "macro_usage_entropy_norm": 0.8068582169675147,
+  "subgoal_usage_entropy_norm": 0.9390254599212511,
+  "mid_differentiation_entropy_norm": 0.37607827367985525,
+  "jsd_mid_mean": 0.0002008981302263448,
+  "flip_mid_mean": 0.08863636363636364,
+  "jsd_high_mean": 6.706490489406604e-05,
+  "flip_high_mean": 0.07878787878787878,
+  "criteria": {
+    "U1_subgoals_used_gt5pct": 5,
+    "U1_macros_used_gt5pct": 3,
+    "U1_pass": true,
+    "U2_pass": true,
+    "U3_mid_pass": false,
+    "U3_high_pass": false
+  }
+}

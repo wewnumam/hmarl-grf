@@ -1,0 +1,176 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Ablation: FAI=True | PPR=True | RCI=True
+Action mask: True
+HMARL Training | Device: cpu
+Total timesteps: 3,000,000
+Log dir: dumps_ckpt3m_s7
+Dump every 100000 episodes (max 10 kept)
+============================================================
+[  2.5%] Ep     25 | Step    75000/3,000,000 | AvgR(100):   -10.76 | RCI: 0.826 | FAI: 0.828 | PPR: 0.000 | Cmp: 22.179 | 132.8 steps/s | ETA 06:06:58
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -121.00 | GD: -110
+[  5.0%] Ep     50 | Step   150000/3,000,000 | AvgR(100):   -10.25 | RCI: 0.832 | FAI: 0.825 | PPR: 4.000 | Cmp: 22.255 | 87.3 steps/s | ETA 09:04:24
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -68.20 | GD: -62
+[  7.5%] Ep     75 | Step   225000/3,000,000 | AvgR(100):   -10.37 | RCI: 0.838 | FAI: 0.823 | PPR: 6.000 | Cmp: 22.186 | 91.5 steps/s | ETA 08:25:14
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -100.10 | GD: -91
+[ 10.0%] Ep    100 | Step   300000/3,000,000 | AvgR(100):   -10.24 | RCI: 0.831 | FAI: 0.824 | PPR: 2.000 | Cmp: 22.195 | 93.8 steps/s | ETA 07:59:40
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -80.30 | GD: -73
+[ 12.5%] Ep    125 | Step   375000/3,000,000 | AvgR(100):   -10.14 | RCI: 0.816 | FAI: 0.823 | PPR: 2.000 | Cmp: 22.287 | 95.3 steps/s | ETA 07:39:04
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: -2.20 | GD: -2
+[ 15.0%] Ep    150 | Step   450000/3,000,000 | AvgR(100):   -10.36 | RCI: 0.808 | FAI: 0.825 | PPR: 6.000 | Cmp: 22.366 | 96.3 steps/s | ETA 07:21:13
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -62.70 | GD: -57
+[ 17.5%] Ep    175 | Step   525000/3,000,000 | AvgR(100):   -10.58 | RCI: 0.806 | FAI: 0.829 | PPR: 4.000 | Cmp: 22.373 | 97.0 steps/s | ETA 07:05:07
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -68.20 | GD: -62
+[ 20.0%] Ep    200 | Step   600000/3,000,000 | AvgR(100):   -10.81 | RCI: 0.808 | FAI: 0.829 | PPR: 6.000 | Cmp: 22.344 | 97.6 steps/s | ETA 06:49:55
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -101.20 | GD: -92
+[ 22.5%] Ep    225 | Step   675000/3,000,000 | AvgR(100):   -11.10 | RCI: 0.807 | FAI: 0.829 | PPR: 8.000 | Cmp: 22.335 | 94.9 steps/s | ETA 06:48:26
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -6.60 | GD: -6
+[ 25.0%] Ep    250 | Step   750000/3,000,000 | AvgR(100):   -11.36 | RCI: 0.795 | FAI: 0.832 | PPR: 3.000 | Cmp: 22.168 | 95.4 steps/s | ETA 06:33:16
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -13.20 | GD: -12
+[ 27.5%] Ep    275 | Step   825000/3,000,000 | AvgR(100):   -11.13 | RCI: 0.780 | FAI: 0.829 | PPR: 3.000 | Cmp: 22.095 | 91.7 steps/s | ETA 06:35:19
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -6.60 | GD: -6
+[ 30.0%] Ep    300 | Step   900000/3,000,000 | AvgR(100):   -11.21 | RCI: 0.791 | FAI: 0.827 | PPR: 4.000 | Cmp: 22.209 | 88.5 steps/s | ETA 06:35:33
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -148.50 | GD: -135
+[ 32.5%] Ep    325 | Step   975000/3,000,000 | AvgR(100):   -10.85 | RCI: 0.809 | FAI: 0.826 | PPR: 2.000 | Cmp: 22.328 | 88.9 steps/s | ETA 06:19:34
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -5.50 | GD: -5
+[ 35.0%] Ep    350 | Step  1050000/3,000,000 | AvgR(100):   -10.87 | RCI: 0.803 | FAI: 0.828 | PPR: 0.800 | Cmp: 22.359 | 89.7 steps/s | ETA 06:02:23
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -2.20 | GD: -2
+[ 37.5%] Ep    375 | Step  1125000/3,000,000 | AvgR(100):   -11.28 | RCI: 0.792 | FAI: 0.832 | PPR: 0.800 | Cmp: 22.329 | 90.3 steps/s | ETA 05:46:01
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -6.60 | GD: -6
+[ 40.0%] Ep    400 | Step  1200000/3,000,000 | AvgR(100):   -11.64 | RCI: 0.796 | FAI: 0.835 | PPR: 0.000 | Cmp: 22.286 | 90.2 steps/s | ETA 05:32:28
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -13.20 | GD: -12
+[ 42.5%] Ep    425 | Step  1275000/3,000,000 | AvgR(100):   -11.76 | RCI: 0.811 | FAI: 0.832 | PPR: 2.000 | Cmp: 22.325 | 90.3 steps/s | ETA 05:18:19
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -119.90 | GD: -109
+[ 45.0%] Ep    450 | Step  1350000/3,000,000 | AvgR(100):   -11.79 | RCI: 0.832 | FAI: 0.830 | PPR: 4.000 | Cmp: 22.410 | 90.4 steps/s | ETA 05:04:17
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -128.70 | GD: -117
+[ 47.5%] Ep    475 | Step  1425000/3,000,000 | AvgR(100):   -11.77 | RCI: 0.847 | FAI: 0.833 | PPR: 6.000 | Cmp: 22.478 | 90.7 steps/s | ETA 04:49:16
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -136.40 | GD: -124
+[ 50.0%] Ep    500 | Step  1500000/3,000,000 | AvgR(100):   -11.31 | RCI: 0.849 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.642 | 91.1 steps/s | ETA 04:34:17
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -78.10 | GD: -71
+[ 52.5%] Ep    525 | Step  1575000/3,000,000 | AvgR(100):   -11.59 | RCI: 0.850 | FAI: 0.830 | PPR: 10.000 | Cmp: 22.673 | 91.5 steps/s | ETA 04:19:39
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -152.90 | GD: -139
+[ 55.0%] Ep    550 | Step  1650000/3,000,000 | AvgR(100):   -11.34 | RCI: 0.849 | FAI: 0.831 | PPR: 13.000 | Cmp: 22.638 | 91.7 steps/s | ETA 04:05:15
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -201.30 | GD: -183
+[ 57.5%] Ep    575 | Step  1725000/3,000,000 | AvgR(100):   -10.86 | RCI: 0.844 | FAI: 0.826 | PPR: 7.000 | Cmp: 22.609 | 92.0 steps/s | ETA 03:51:01
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -172.70 | GD: -157
+[ 60.0%] Ep    600 | Step  1800000/3,000,000 | AvgR(100):   -10.76 | RCI: 0.839 | FAI: 0.825 | PPR: 6.000 | Cmp: 22.485 | 92.1 steps/s | ETA 03:37:02
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -96.80 | GD: -88
+[ 62.5%] Ep    625 | Step  1875000/3,000,000 | AvgR(100):   -11.03 | RCI: 0.837 | FAI: 0.831 | PPR: 7.000 | Cmp: 22.496 | 92.1 steps/s | ETA 03:23:36
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -79.20 | GD: -72
+[ 65.0%] Ep    650 | Step  1950000/3,000,000 | AvgR(100):   -11.70 | RCI: 0.838 | FAI: 0.837 | PPR: 5.000 | Cmp: 22.422 | 92.4 steps/s | ETA 03:09:26
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -83.60 | GD: -76
+[ 67.5%] Ep    675 | Step  2025000/3,000,000 | AvgR(100):   -12.11 | RCI: 0.846 | FAI: 0.835 | PPR: 4.000 | Cmp: 22.543 | 92.7 steps/s | ETA 02:55:20
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -60.50 | GD: -55
+[ 70.0%] Ep    700 | Step  2100000/3,000,000 | AvgR(100):   -12.30 | RCI: 0.856 | FAI: 0.829 | PPR: 5.333 | Cmp: 22.728 | 93.0 steps/s | ETA 02:41:14
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -58.30 | GD: -53
+[ 72.5%] Ep    725 | Step  2175000/3,000,000 | AvgR(100):   -12.18 | RCI: 0.851 | FAI: 0.830 | PPR: 5.333 | Cmp: 22.658 | 93.3 steps/s | ETA 02:27:19
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -82.50 | GD: -75
+[ 75.0%] Ep    750 | Step  2250000/3,000,000 | AvgR(100):   -11.67 | RCI: 0.842 | FAI: 0.831 | PPR: 8.000 | Cmp: 22.514 | 93.4 steps/s | ETA 02:13:46
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -69.30 | GD: -63
+[ 77.5%] Ep    775 | Step  2325000/3,000,000 | AvgR(100):   -11.54 | RCI: 0.844 | FAI: 0.828 | PPR: 10.000 | Cmp: 22.497 | 93.6 steps/s | ETA 02:00:14
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -78.10 | GD: -71
+[ 80.0%] Ep    800 | Step  2400000/3,000,000 | AvgR(100):   -11.69 | RCI: 0.849 | FAI: 0.829 | PPR: 8.000 | Cmp: 22.602 | 93.6 steps/s | ETA 01:46:53
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -93.50 | GD: -85
+[ 82.5%] Ep    825 | Step  2475000/3,000,000 | AvgR(100):   -11.59 | RCI: 0.850 | FAI: 0.829 | PPR: 6.000 | Cmp: 22.604 | 93.8 steps/s | ETA 01:33:17
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -55.00 | GD: -50
+[ 85.0%] Ep    850 | Step  2550000/3,000,000 | AvgR(100):   -11.62 | RCI: 0.841 | FAI: 0.829 | PPR: 2.000 | Cmp: 22.427 | 94.0 steps/s | ETA 01:19:47
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -61.60 | GD: -56
+[ 87.5%] Ep    875 | Step  2625000/3,000,000 | AvgR(100):   -12.23 | RCI: 0.828 | FAI: 0.834 | PPR: 2.000 | Cmp: 22.309 | 94.2 steps/s | ETA 01:06:21
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -81.40 | GD: -74
+[ 90.0%] Ep    900 | Step  2700000/3,000,000 | AvgR(100):   -12.44 | RCI: 0.826 | FAI: 0.835 | PPR: 4.000 | Cmp: 22.398 | 94.4 steps/s | ETA 00:52:59
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -68.20 | GD: -62
+[ 92.5%] Ep    925 | Step  2775000/3,000,000 | AvgR(100):   -12.34 | RCI: 0.831 | FAI: 0.830 | PPR: 2.000 | Cmp: 22.594 | 94.5 steps/s | ETA 00:39:39
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -77.00 | GD: -70
+[ 95.0%] Ep    950 | Step  2850000/3,000,000 | AvgR(100):   -12.44 | RCI: 0.833 | FAI: 0.828 | PPR: 0.000 | Cmp: 22.664 | 94.7 steps/s | ETA 00:26:24
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -100.10 | GD: -91
+[ 97.5%] Ep    975 | Step  2925000/3,000,000 | AvgR(100):   -12.03 | RCI: 0.826 | FAI: 0.830 | PPR: 0.000 | Cmp: 22.580 | 94.8 steps/s | ETA 00:13:11
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -111.10 | GD: -101
+[100.0%] Ep   1000 | Step  3000000/3,000,000 | AvgR(100):   -12.19 | RCI: 0.821 | FAI: 0.832 | PPR: 4.000 | Cmp: 22.545 | 94.9 steps/s | ETA 00:00:00
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -121.00 | GD: -110
+Checkpoint saved: checkpoints_ckpt3m_s7/hmarl_model.pt
+Run log saved to dumps_ckpt3m_s7/training_log.json
+
+Training complete. Total time: 31777.0s
+[DONE] target timesteps reached — checkpoint and run log saved

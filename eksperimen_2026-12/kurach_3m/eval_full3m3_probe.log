@@ -1,0 +1,14 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Traceback (most recent call last):
+  File "/root/hmarl-grf/scripts/full_metric_battery.py", line 201, in <module>
+    main()
+  File "/root/hmarl-grf/scripts/full_metric_battery.py", line 139, in main
+    model.load_state_dict(ck['model'])
+  File "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py", line 2189, in load_state_dict
+    raise RuntimeError('Error(s) in loading state_dict for {}:\n\t{}'.format(
+RuntimeError: Error(s) in loading state_dict for FullHMARL:
+	Missing key(s) in state_dict: "low.role_emb.weight". 
+	size mismatch for low.critic.net.0.weight: copying a param with shape torch.Size([256, 165]) from checkpoint, the shape in current model is torch.Size([256, 173]).

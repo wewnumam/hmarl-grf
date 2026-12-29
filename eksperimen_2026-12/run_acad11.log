@@ -1,0 +1,3 @@
+init weights from checkpoints_acad3/hmarl_full.pt
+ep    5 | step    15000 | R  -267.1 | GF 0 GA 112 | poss 0.075 | pass 12.4 | H_ent 0.78 M_ent 0.76 L_ent 0.27 | 109 steps/s
+ep   10 | step    30000 | R  -236.5 | GF 0 GA 99 | poss 0.086 | pass 9.0 | H_ent 0.55 M_ent 0.73 L_ent 0.29 | 108 steps/s

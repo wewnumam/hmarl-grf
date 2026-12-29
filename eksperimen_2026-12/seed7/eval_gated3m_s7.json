@@ -1,0 +1,32 @@
+{
+  "checkpoint": "checkpoints_gated3m_s7/hmarl_model.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.23333333333333334,
+      "ga": 10.0,
+      "gd": -9.766666666666667,
+      "ball_x": 0.07591368231017753,
+      "poss_frac": 0.1270888888888889,
+      "pass_ok": 3.6666666666666665,
+      "pass_att": 41.96666666666667,
+      "gd_sum": -293,
+      "gf_sum": 7,
+      "ga_sum": 300,
+      "episodes": 30
+    },
+    "random": {
+      "gf": 0.0,
+      "ga": 7.6,
+      "gd": -7.6,
+      "ball_x": -0.3585991112798917,
+      "poss_frac": 0.04062222222222222,
+      "pass_ok": 0.5333333333333333,
+      "pass_att": 25.366666666666667,
+      "gd_sum": -228,
+      "gf_sum": 0,
+      "ga_sum": 228,
+      "episodes": 30
+    }
+  }
+}

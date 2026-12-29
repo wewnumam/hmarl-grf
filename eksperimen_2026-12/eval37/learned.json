@@ -1,0 +1,17 @@
+{
+  "checkpoint": "eksperimen_2026-12/checkpoints_acad11b/hmarl_full.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.0,
+      "ga": 11.5,
+      "gd": -11.5,
+      "poss": 0.020966666666666668,
+      "ball_x": -0.4822516081173688,
+      "gd_total": -230,
+      "ga_total": 230,
+      "gf_total": 0,
+      "n": 20
+    }
+  }
+}

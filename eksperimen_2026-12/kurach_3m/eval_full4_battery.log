@@ -1,0 +1,10 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+loaded ck/full4/hmarl_full.pt (k_macro=6, k_sub=6, step=None)
+reference fitted on 8 formation episodes
+[learned ] n= 30 RCI*=0.262 [0.239,0.287] RCI=0.027 FAI=0.754 GD/ep=-8.83 GF=0 GA=265 poss=0.114
+[random  ] n= 30 RCI*=0.478 [0.426,0.532] RCI=0.051 FAI=0.822 GD/ep=-8.47 GF=0 GA=254 poss=0.040
+  learned vs random: diff=-0.216 p=1 cliff=-0.83
+written eval_full4_battery.json

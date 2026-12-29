@@ -1,0 +1,7 @@
+ep    5 | step    15000 | R   -88.5 | GF 0 GA 37 | poss 0.057 | pass 0.4 | H_ent 1.63 M_ent 1.62 L_ent 2.34 | 37 steps/s
+ep   10 | step    30000 | R  -129.1 | GF 0 GA 54 | poss 0.060 | pass 0.6 | H_ent 1.39 M_ent 1.55 L_ent 2.30 | 36 steps/s
+ep   15 | step    45000 | R  -117.3 | GF 0 GA 49 | poss 0.049 | pass 0.4 | H_ent 1.09 M_ent 1.52 L_ent 2.26 | 40 steps/s
+ep   20 | step    60000 | R  -105.3 | GF 0 GA 44 | poss 0.049 | pass 0.0 | H_ent 1.36 M_ent 1.35 L_ent 2.26 | 48 steps/s
+ep   25 | step    75000 | R  -122.3 | GF 0 GA 51 | poss 0.048 | pass 0.2 | H_ent 0.99 M_ent 1.42 L_ent 2.30 | 54 steps/s
+ep   30 | step    90000 | R  -129.2 | GF 0 GA 54 | poss 0.043 | pass 0.2 | H_ent 0.85 M_ent 1.23 L_ent 2.28 | 58 steps/s
+ep   35 | step   105000 | R  -131.6 | GF 0 GA 55 | poss 0.043 | pass 0.2 | H_ent 0.76 M_ent 1.00 L_ent 2.32 | 39 steps/s

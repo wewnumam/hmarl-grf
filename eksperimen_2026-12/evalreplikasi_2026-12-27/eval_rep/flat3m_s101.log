@@ -1,0 +1,7 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[learned ] n=20 GF=0 GA=402 GD=-402 GD/ep=-20.10 poss=0.154 ball_x=-0.225
+[random  ] n=20 GF=0 GA=163 GD=-163 GD/ep=-8.15 poss=0.037 ball_x=-0.360
+written eval_rep/flat3m_s101.json

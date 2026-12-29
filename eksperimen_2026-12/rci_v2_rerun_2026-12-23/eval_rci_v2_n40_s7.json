@@ -1,0 +1,86 @@
+{
+  "n_trained": 20,
+  "n_random": 40,
+  "scenario": "11_vs_11_easy_stochastic",
+  "V1_construct": {
+    "r": {
+      "cohesion": NaN,
+      "interline": 0.6312994023683746,
+      "compactness": 0.5405411262057779,
+      "spread": 0.6193520768325371
+    },
+    "pass": true,
+    "criterion": "0.3 <= |r| <= 0.8 for >=1 independent metric"
+  },
+  "V2_discriminant": {
+    "auroc_trained_vs_random": 0.9862499999999998,
+    "p_mannwhitney": 0.0001999600079984003,
+    "mean_trained": 0.8382375630126804,
+    "mean_random": 0.2781943853506673,
+    "pass": true
+  },
+  "V3_reliability": {
+    "spearman_brown": 0.6920984454231739,
+    "cv_percent": 20.34378431089154,
+    "pass": false
+  },
+  "V4_manipulation": {
+    "mean_original_raw": 0.46110825277632783,
+    "mean_context_shuffled_raw": 0.33434005786965243,
+    "p": 0.0005998800239952009,
+    "cohens_d": 1.1939835489149155,
+    "pass": true
+  },
+  "V5_content": {
+    "action_category_map": {
+      "0": "hold",
+      "1": "move",
+      "2": "move",
+      "3": "move",
+      "4": "move",
+      "5": "move",
+      "6": "move",
+      "7": "move",
+      "8": "move",
+      "9": "pass_long",
+      "10": "pass_high",
+      "11": "pass_short",
+      "12": "shoot",
+      "13": "sprint",
+      "14": "release",
+      "15": "release",
+      "16": "tackle",
+      "17": "dribble",
+      "18": "release"
+    },
+    "pass": true,
+    "note": "map fixed before measurement; audited against GRF action list"
+  },
+  "V6_expert_free": {
+    "expert_used": false,
+    "r": {
+      "goal_difference": -0.641297240811485,
+      "grf_reward": -0.6414104332287855
+    },
+    "pass": false
+  },
+  "performance": {
+    "trained_greedy": {
+      "gf_total": 0,
+      "ga_total": 217,
+      "gd_total": -217,
+      "gd_per_episode": -10.85,
+      "ga_per_episode": 10.85,
+      "n": 20
+    },
+    "random": {
+      "gf_total": 0,
+      "ga_total": 314,
+      "gd_total": -314,
+      "gd_per_episode": -7.85,
+      "ga_per_episode": 7.85,
+      "n": 40
+    }
+  },
+  "overall_pass": false
+}

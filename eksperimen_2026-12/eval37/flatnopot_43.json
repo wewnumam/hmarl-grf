@@ -1,0 +1,17 @@
+{
+  "checkpoint": "ck_flatnopot_43/hmarl_full.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.05,
+      "ga": 7.4,
+      "gd": -7.35,
+      "poss": 0.4152333333333333,
+      "ball_x": 0.17052160127101773,
+      "gd_total": -147,
+      "ga_total": 148,
+      "gf_total": 1,
+      "n": 20
+    }
+  }
+}

@@ -1,0 +1,65 @@
+init weights from checkpoints_acad1/hmarl_full.pt
+ep    5 | step      101 | R     1.0 | GF 0 GA 0 | poss 0.434 | pass 0.0 | H_ent 1.77 M_ent 1.66 L_ent 0.25 | 227 steps/s
+ep   10 | step      206 | R     1.0 | GF 0 GA 0 | poss 0.429 | pass 0.0 | H_ent 1.77 M_ent 1.60 L_ent 0.30 | 221 steps/s
+ep   15 | step      308 | R     1.1 | GF 0 GA 0 | poss 0.420 | pass 0.0 | H_ent 1.76 M_ent 1.54 L_ent 0.33 | 220 steps/s
+ep   20 | step      427 | R     1.0 | GF 0 GA 0 | poss 0.365 | pass 0.0 | H_ent 1.76 M_ent 1.42 L_ent 0.30 | 223 steps/s
+ep   25 | step      531 | R     1.0 | GF 0 GA 0 | poss 0.433 | pass 0.0 | H_ent 1.76 M_ent 1.28 L_ent 0.31 | 222 steps/s
+ep   30 | step      639 | R     1.0 | GF 0 GA 0 | poss 0.453 | pass 0.0 | H_ent 1.75 M_ent 1.09 L_ent 0.31 | 223 steps/s
+ep   35 | step      741 | R     1.0 | GF 0 GA 0 | poss 0.380 | pass 0.0 | H_ent 1.75 M_ent 0.92 L_ent 0.37 | 225 steps/s
+ep   40 | step      845 | R     1.1 | GF 0 GA 0 | poss 0.407 | pass 0.0 | H_ent 1.74 M_ent 0.81 L_ent 0.50 | 227 steps/s
+ep   45 | step      964 | R     1.0 | GF 0 GA 0 | poss 0.400 | pass 0.0 | H_ent 1.73 M_ent 0.86 L_ent 0.45 | 228 steps/s
+ep   50 | step     1068 | R     1.0 | GF 0 GA 0 | poss 0.402 | pass 0.0 | H_ent 1.72 M_ent 1.02 L_ent 0.52 | 229 steps/s
+ep   55 | step     1225 | R     1.2 | GF 0 GA 0 | poss 0.347 | pass 0.0 | H_ent 1.74 M_ent 1.15 L_ent 0.52 | 232 steps/s
+ep   60 | step     1329 | R     1.0 | GF 0 GA 0 | poss 0.347 | pass 0.0 | H_ent 1.75 M_ent 1.29 L_ent 0.67 | 232 steps/s
+ep   65 | step     1435 | R     1.0 | GF 0 GA 0 | poss 0.395 | pass 0.0 | H_ent 1.76 M_ent 1.32 L_ent 0.60 | 233 steps/s
+ep   70 | step     1537 | R     1.0 | GF 0 GA 0 | poss 0.368 | pass 0.0 | H_ent 1.77 M_ent 1.26 L_ent 0.57 | 232 steps/s
+ep   75 | step     1638 | R     1.0 | GF 0 GA 0 | poss 0.354 | pass 0.0 | H_ent 1.76 M_ent 1.12 L_ent 0.55 | 232 steps/s
+ep   80 | step     1755 | R     1.0 | GF 0 GA 0 | poss 0.367 | pass 0.0 | H_ent 1.76 M_ent 0.95 L_ent 0.53 | 231 steps/s
+ep   85 | step     1908 | R     1.2 | GF 0 GA 0 | poss 0.344 | pass 0.0 | H_ent 1.76 M_ent 0.89 L_ent 0.55 | 232 steps/s
+ep   90 | step     2074 | R     1.2 | GF 0 GA 0 | poss 0.392 | pass 0.0 | H_ent 1.75 M_ent 0.94 L_ent 0.54 | 233 steps/s
+ep   95 | step     2176 | R     1.0 | GF 0 GA 0 | poss 0.410 | pass 0.0 | H_ent 1.72 M_ent 1.14 L_ent 0.56 | 233 steps/s
+ep  100 | step     2280 | R     1.0 | GF 0 GA 0 | poss 0.428 | pass 0.0 | H_ent 1.71 M_ent 1.30 L_ent 0.56 | 232 steps/s
+ep  105 | step     2386 | R     1.0 | GF 0 GA 0 | poss 0.395 | pass 0.0 | H_ent 1.69 M_ent 1.29 L_ent 0.44 | 232 steps/s
+ep  110 | step     2490 | R     1.0 | GF 0 GA 0 | poss 0.433 | pass 0.0 | H_ent 1.66 M_ent 1.22 L_ent 0.38 | 232 steps/s
+ep  115 | step     2606 | R     1.0 | GF 0 GA 0 | poss 0.350 | pass 0.0 | H_ent 1.63 M_ent 1.10 L_ent 0.34 | 232 steps/s
+ep  120 | step     2708 | R     1.0 | GF 0 GA 0 | poss 0.397 | pass 0.0 | H_ent 1.60 M_ent 1.04 L_ent 0.41 | 232 steps/s
+ep  125 | step     2807 | R     1.0 | GF 0 GA 0 | poss 0.362 | pass 0.0 | H_ent 1.53 M_ent 1.03 L_ent 0.46 | 231 steps/s
+ep  130 | step     2912 | R     1.0 | GF 0 GA 0 | poss 0.399 | pass 0.0 | H_ent 1.44 M_ent 1.11 L_ent 0.56 | 231 steps/s
+ep  135 | step     3016 | R     1.0 | GF 0 GA 0 | poss 0.390 | pass 0.0 | H_ent 1.43 M_ent 1.13 L_ent 0.59 | 231 steps/s
+ep  140 | step     3116 | R     1.0 | GF 0 GA 0 | poss 0.357 | pass 0.0 | H_ent 1.40 M_ent 1.14 L_ent 0.54 | 231 steps/s
+ep  145 | step     3218 | R     1.0 | GF 0 GA 0 | poss 0.380 | pass 0.0 | H_ent 1.46 M_ent 1.07 L_ent 0.54 | 231 steps/s
+ep  150 | step     3326 | R     1.0 | GF 0 GA 0 | poss 0.376 | pass 0.0 | H_ent 1.53 M_ent 1.02 L_ent 0.50 | 231 steps/s
+ep  155 | step     3481 | R     1.2 | GF 0 GA 0 | poss 0.359 | pass 0.0 | H_ent 1.52 M_ent 1.03 L_ent 0.47 | 231 steps/s
+ep  160 | step     3583 | R     1.0 | GF 0 GA 0 | poss 0.351 | pass 0.0 | H_ent 1.43 M_ent 0.99 L_ent 0.53 | 231 steps/s
+ep  165 | step     3694 | R     1.0 | GF 0 GA 0 | poss 0.329 | pass 0.0 | H_ent 1.35 M_ent 0.99 L_ent 0.46 | 231 steps/s
+ep  170 | step     3799 | R     1.0 | GF 0 GA 0 | poss 0.368 | pass 0.0 | H_ent 1.38 M_ent 1.06 L_ent 0.52 | 231 steps/s
+ep  175 | step     3900 | R     1.0 | GF 0 GA 0 | poss 0.353 | pass 0.0 | H_ent 1.49 M_ent 1.11 L_ent 0.59 | 231 steps/s
+ep  180 | step     4007 | R     1.0 | GF 0 GA 0 | poss 0.391 | pass 0.0 | H_ent 1.54 M_ent 1.01 L_ent 0.64 | 230 steps/s
+ep  185 | step     4116 | R     1.0 | GF 0 GA 0 | poss 0.390 | pass 0.0 | H_ent 1.49 M_ent 0.85 L_ent 0.70 | 230 steps/s
+ep  190 | step     4222 | R     1.1 | GF 0 GA 0 | poss 0.396 | pass 0.0 | H_ent 1.37 M_ent 0.69 L_ent 0.68 | 230 steps/s
+ep  195 | step     4324 | R     1.0 | GF 0 GA 0 | poss 0.367 | pass 0.0 | H_ent 1.25 M_ent 0.67 L_ent 0.58 | 230 steps/s
+ep  200 | step     4438 | R     1.0 | GF 0 GA 0 | poss 0.372 | pass 0.0 | H_ent 1.22 M_ent 0.66 L_ent 0.56 | 230 steps/s
+ep  205 | step     4539 | R     1.1 | GF 0 GA 0 | poss 0.371 | pass 0.0 | H_ent 1.08 M_ent 0.81 L_ent 0.58 | 230 steps/s
+ep  210 | step     4697 | R     1.2 | GF 0 GA 0 | poss 0.403 | pass 0.0 | H_ent 0.91 M_ent 0.95 L_ent 0.59 | 231 steps/s
+ep  215 | step     4816 | R     1.0 | GF 0 GA 0 | poss 0.390 | pass 0.0 | H_ent 0.78 M_ent 0.99 L_ent 0.59 | 231 steps/s
+ep  220 | step     4929 | R     1.0 | GF 0 GA 0 | poss 0.417 | pass 0.0 | H_ent 0.71 M_ent 0.97 L_ent 0.74 | 231 steps/s
+ep  225 | step     5038 | R     1.0 | GF 0 GA 0 | poss 0.379 | pass 0.0 | H_ent 0.69 M_ent 0.95 L_ent 0.82 | 231 steps/s
+Traceback (most recent call last):
+  File "/root/hmarl-grf/scripts/train_full.py", line 325, in <module>
+    main()
+  File "/root/hmarl-grf/scripts/train_full.py", line 291, in main
+    st_l = ppo_update_level(opt_l, model.low.parameters(), buf_l, forward_low,
+  File "/root/hmarl-grf/hmarl/full_hmarl.py", line 246, in ppo_update_level
+    dist = torch.distributions.Categorical(logits=logits)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributions/categorical.py", line 64, in __init__
+    super(Categorical, self).__init__(batch_shape, validate_args=validate_args)
+  File "/usr/local/lib/python3.10/dist-packages/torch/distributions/distribution.py", line 55, in __init__
+    raise ValueError(
+ValueError: Expected parameter logits (Tensor of shape (256, 19)) of distribution Categorical(logits: torch.Size([256, 19])) to satisfy the constraint IndependentConstraint(Real(), 1), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], grad_fn=<SubBackward0>)

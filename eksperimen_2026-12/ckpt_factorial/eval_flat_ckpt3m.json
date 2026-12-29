@@ -1,0 +1,32 @@
+{
+  "checkpoint": "checkpoints_flat_ckpt3m/hmarl_model.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.0,
+      "ga": 21.133333333333333,
+      "gd": -21.133333333333333,
+      "ball_x": -0.23691573223486723,
+      "poss_frac": 0.11167777777777778,
+      "pass_ok": 0.36666666666666664,
+      "pass_att": 31.1,
+      "gd_sum": -634,
+      "gf_sum": 0,
+      "ga_sum": 634,
+      "episodes": 30
+    },
+    "random": {
+      "gf": 0.0,
+      "ga": 9.166666666666666,
+      "gd": -9.166666666666666,
+      "ball_x": -0.3346888335196721,
+      "poss_frac": 0.032655555555555556,
+      "pass_ok": 0.8,
+      "pass_att": 24.6,
+      "gd_sum": -275,
+      "gf_sum": 0,
+      "ga_sum": 275,
+      "episodes": 30
+    }
+  }
+}

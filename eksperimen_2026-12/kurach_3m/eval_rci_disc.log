@@ -1,0 +1,17 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[formation] n= 30 RCI_cat=0.904 [0.901,0.907] RCI_strict=0.068 RCI_nomove=0.000 FAI=0.757 GD/ep=-2.20 steps=3000
+[random   ] n= 30 RCI_cat=0.463 [0.462,0.464] RCI_strict=0.053 RCI_nomove=0.013 FAI=0.820 GD/ep=-8.57 steps=3000
+[expert   ] n= 30 RCI_cat=1.000 [1.000,1.000] RCI_strict=1.000 RCI_nomove=0.055 FAI=0.823 GD/ep=-3.23 steps=3000
+[learned  ] n= 30 RCI_cat=0.884 [0.868,0.901] RCI_strict=0.005 RCI_nomove=0.003 FAI=0.850 GD/ep=-2.20 steps=3000
+  formation vs random: diff=+0.441 p=1.51e-11 cliff=+1.00
+  expert    vs random: diff=+0.537 p=6.059e-13 cliff=+1.00
+  learned   vs random: diff=+0.421 p=1.51e-11 cliff=+1.00
+
+PRE-REGISTERED:
+  H1 formation > random (p<0.05)        : True
+  H2 effect size cliff >= 0.5           : True
+  H3 bot >= random + 0.10 (if bot ran)  : None
+written eval_rci_discrimination.json

@@ -1,0 +1,28 @@
+{
+  "checkpoint": "checkpoints_acad11b_s7/hmarl_full.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.15,
+      "ga": 15.0,
+      "gd": -14.85,
+      "poss": 0.12438333333333333,
+      "ball_x": -0.16814428165810344,
+      "gd_total": -297,
+      "ga_total": 300,
+      "gf_total": 3,
+      "n": 20
+    },
+    "random": {
+      "gf": 0.0,
+      "ga": 8.35,
+      "gd": -8.35,
+      "poss": 0.034233333333333324,
+      "ball_x": -0.34099257973547026,
+      "gd_total": -167,
+      "ga_total": 167,
+      "gf_total": 0,
+      "n": 20
+    }
+  }
+}

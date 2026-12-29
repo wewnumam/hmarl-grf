@@ -1,0 +1,71 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Ablation: FAI=True | PPR=True | RCI=True
+Action mask: True
+HMARL Training | Device: cpu
+Total timesteps: 3,000,000
+Log dir: dumps_fix2_easy
+Dump every 100000 episodes (max 10 kept)
+============================================================
+[  2.5%] Ep     25 | Step    75000/3,000,000 | AvgR(100):   -10.92 | RCI: 0.843 | FAI: 0.824 | PPR: 0.000 | Cmp: 21.900 | 104.8 steps/s | ETA 07:45:09
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -92.40 | GD: -84
+[  5.0%] Ep     50 | Step   150000/3,000,000 | AvgR(100):   -11.15 | RCI: 0.848 | FAI: 0.824 | PPR: 4.000 | Cmp: 21.843 | 92.9 steps/s | ETA 08:31:08
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -40.70 | GD: -37
+[  7.5%] Ep     75 | Step   225000/3,000,000 | AvgR(100):   -11.20 | RCI: 0.854 | FAI: 0.821 | PPR: 5.000 | Cmp: 21.483 | 88.7 steps/s | ETA 08:41:14
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -117.70 | GD: -107
+[ 10.0%] Ep    100 | Step   300000/3,000,000 | AvgR(100):   -11.30 | RCI: 0.853 | FAI: 0.821 | PPR: 3.000 | Cmp: 21.449 | 84.4 steps/s | ETA 08:53:10
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -83.60 | GD: -76
+[ 12.5%] Ep    125 | Step   375000/3,000,000 | AvgR(100):   -11.27 | RCI: 0.853 | FAI: 0.824 | PPR: 8.000 | Cmp: 21.909 | 73.9 steps/s | ETA 09:52:04
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -72.60 | GD: -66
+[ 15.0%] Ep    150 | Step   450000/3,000,000 | AvgR(100):   -11.31 | RCI: 0.854 | FAI: 0.826 | PPR: 6.000 | Cmp: 22.044 | 69.3 steps/s | ETA 10:13:32
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -124.30 | GD: -113
+[ 17.5%] Ep    175 | Step   525000/3,000,000 | AvgR(100):   -11.80 | RCI: 0.851 | FAI: 0.831 | PPR: 6.000 | Cmp: 21.973 | 69.3 steps/s | ETA 09:55:25
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -147.40 | GD: -134
+[ 20.0%] Ep    200 | Step   600000/3,000,000 | AvgR(100):   -12.12 | RCI: 0.850 | FAI: 0.833 | PPR: 8.000 | Cmp: 21.898 | 70.4 steps/s | ETA 09:28:24
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -2.20 | GD: -2
+[ 22.5%] Ep    225 | Step   675000/3,000,000 | AvgR(100):   -12.41 | RCI: 0.843 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.035 | 71.5 steps/s | ETA 09:01:43
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -92.40 | GD: -84
+[ 25.0%] Ep    250 | Step   750000/3,000,000 | AvgR(100):   -12.87 | RCI: 0.829 | FAI: 0.831 | PPR: 6.000 | Cmp: 22.232 | 73.2 steps/s | ETA 08:32:28
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -94.60 | GD: -86
+[ 27.5%] Ep    275 | Step   825000/3,000,000 | AvgR(100):   -13.18 | RCI: 0.817 | FAI: 0.835 | PPR: 2.000 | Cmp: 22.253 | 74.8 steps/s | ETA 08:04:40
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -79.20 | GD: -72
+[ 30.0%] Ep    300 | Step   900000/3,000,000 | AvgR(100):   -13.03 | RCI: 0.806 | FAI: 0.833 | PPR: 2.000 | Cmp: 22.520 | 75.5 steps/s | ETA 07:43:23
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -77.00 | GD: -70
+[ 32.5%] Ep    325 | Step   975000/3,000,000 | AvgR(100):   -12.87 | RCI: 0.798 | FAI: 0.828 | PPR: 8.000 | Cmp: 22.631 | 76.0 steps/s | ETA 07:23:51
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -38.50 | GD: -35
+[ 35.0%] Ep    350 | Step  1050000/3,000,000 | AvgR(100):   -12.45 | RCI: 0.794 | FAI: 0.827 | PPR: 8.000 | Cmp: 22.448 | 74.2 steps/s | ETA 07:17:58
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: -115.50 | GD: -105
+
+[SHUTDOWN] SIGTERM received — saving checkpoint...
+Checkpoint saved: checkpoints_fix2_easy/hmarl_model.pt
+Run log saved to dumps_fix2_easy/training_log.json

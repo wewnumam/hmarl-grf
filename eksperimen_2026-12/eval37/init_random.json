@@ -1,0 +1,17 @@
+{
+  "checkpoint": null,
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 2.2,
+      "ga": 8.25,
+      "gd": -6.05,
+      "poss": 0.2937666666666667,
+      "ball_x": 0.14245184357318436,
+      "gd_total": -121,
+      "ga_total": 165,
+      "gf_total": 44,
+      "n": 20
+    }
+  }
+}

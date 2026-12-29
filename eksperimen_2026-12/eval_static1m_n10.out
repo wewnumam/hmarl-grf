@@ -1,0 +1,3 @@
+[learned ] n=10 GF=1 GA=94 GD=-93 GD/ep=-9.30 GA/ep=9.40 poss=0.281 pass_ok/ep=0.50
+[random  ] n=10 GF=0 GA=85 GD=-85 GD/ep=-8.50 GA/ep=8.50 poss=0.038 pass_ok/ep=1.10
+written eval_compare_static1m_n10.json

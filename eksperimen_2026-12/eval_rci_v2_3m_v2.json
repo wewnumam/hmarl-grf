@@ -1,0 +1,86 @@
+{
+  "n_trained": 12,
+  "n_random": 24,
+  "scenario": "11_vs_11_easy_stochastic",
+  "V1_construct": {
+    "r": {
+      "cohesion": NaN,
+      "interline": 0.24908766311278133,
+      "compactness": -0.2161958380595051,
+      "spread": 0.2801958024808117
+    },
+    "pass": false,
+    "criterion": "0.3 <= |r| <= 0.8 for >=1 independent metric"
+  },
+  "V2_discriminant": {
+    "auroc_trained_vs_random": 0.8854166666666666,
+    "p_mannwhitney": 0.0001999600079984003,
+    "mean_trained": 0.7892140637460102,
+    "mean_random": 0.5223906245920222,
+    "pass": true
+  },
+  "V3_reliability": {
+    "spearman_brown": 0.5154224787072572,
+    "cv_percent": 18.69354168429754,
+    "pass": false
+  },
+  "V4_manipulation": {
+    "mean_original_raw": 0.8539779016888766,
+    "mean_context_shuffled_raw": 0.8299599150746199,
+    "p": 0.01859628074385123,
+    "cohens_d": 1.0476367130507,
+    "pass": false
+  },
+  "V5_content": {
+    "action_category_map": {
+      "0": "hold",
+      "1": "move",
+      "2": "move",
+      "3": "move",
+      "4": "move",
+      "5": "move",
+      "6": "move",
+      "7": "move",
+      "8": "move",
+      "9": "pass_long",
+      "10": "pass_high",
+      "11": "pass_short",
+      "12": "shoot",
+      "13": "sprint",
+      "14": "release",
+      "15": "release",
+      "16": "tackle",
+      "17": "dribble",
+      "18": "release"
+    },
+    "pass": true,
+    "note": "map fixed before measurement; audited against GRF action list"
+  },
+  "V6_expert_free": {
+    "expert_used": false,
+    "r": {
+      "goal_difference": 0.11088535758218365,
+      "grf_reward": 0.12130604340636683
+    },
+    "pass": true
+  },
+  "performance": {
+    "trained_greedy": {
+      "gf_total": 0,
+      "ga_total": 115,
+      "gd_total": -115,
+      "gd_per_episode": -9.583333333333334,
+      "ga_per_episode": 9.583333333333334,
+      "n": 12
+    },
+    "random": {
+      "gf_total": 0,
+      "ga_total": 176,
+      "gd_total": -176,
+      "gd_per_episode": -7.333333333333333,
+      "ga_per_episode": 7.333333333333333,
+      "n": 24
+    }
+  },
+  "overall_pass": false
+}

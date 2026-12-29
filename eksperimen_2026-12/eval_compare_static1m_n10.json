@@ -1,0 +1,32 @@
+{
+  "checkpoint": "checkpoints_cont3m/init_from_static1m.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.1,
+      "ga": 9.4,
+      "gd": -9.3,
+      "ball_x": -0.3636252591480157,
+      "poss_frac": 0.28123333333333334,
+      "pass_ok": 0.5,
+      "pass_att": 39.9,
+      "gd_sum": -93,
+      "gf_sum": 1,
+      "ga_sum": 94,
+      "episodes": 10
+    },
+    "random": {
+      "gf": 0.0,
+      "ga": 8.5,
+      "gd": -8.5,
+      "ball_x": -0.34383619434213564,
+      "poss_frac": 0.037533333333333335,
+      "pass_ok": 1.1,
+      "pass_att": 26.6,
+      "gd_sum": -85,
+      "gf_sum": 0,
+      "ga_sum": 85,
+      "episodes": 10
+    }
+  }
+}

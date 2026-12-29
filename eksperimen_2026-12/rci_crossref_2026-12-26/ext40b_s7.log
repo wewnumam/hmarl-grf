@@ -1,0 +1,13 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[learned s7] 5/40
+[learned s7] 10/40
+[learned s7] 15/40
+[learned s7] 20/40
+[learned s7] 25/40
+[learned s7] 30/40
+[learned s7] 35/40
+[learned s7] 40/40
+saved eksperimen_2026-12/rci_crossref_2026-12-26/ext40b_s7/ep_learned_s7.npz n= 40 gd/ep= -13.025

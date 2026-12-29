@@ -1,0 +1,33 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+
+== reference fitted on 'formation' ==
+[formation] n= 30 RCI*=0.981 [0.978,0.983] RCI=0.651 z=+4.01 GD/ep=-2.87
+[random   ] n= 30 RCI*=0.440 [0.371,0.510] RCI=0.027 z=-0.28 GD/ep=-9.17
+[expert   ] n= 30 RCI*=0.975 [0.972,0.979] RCI=0.075 z=+3.77 GD/ep=-3.17
+[learned  ] n= 30 RCI*=0.572 [0.490,0.649] RCI=0.000 z=+0.33 GD/ep=-2.77
+  formation vs random: diff=+0.541 p=1.51e-11 cliff=+1.00
+  expert    vs random: diff=+0.535 p=1.51e-11 cliff=+1.00
+  learned   vs random: diff=+0.132 p=0.01162 cliff=+0.34
+
+== reference fitted on 'expert' ==
+[formation] n= 30 RCI*=0.671 [0.651,0.690] RCI=0.105 z=+0.72 GD/ep=-2.87
+[random   ] n= 30 RCI*=0.472 [0.425,0.523] RCI=0.037 z=-0.11 GD/ep=-9.17
+[expert   ] n= 30 RCI*=0.996 [0.995,0.997] RCI=0.545 z=+5.60 GD/ep=-3.17
+[learned  ] n= 30 RCI*=0.491 [0.425,0.561] RCI=0.017 z=-0.00 GD/ep=-2.77
+  formation vs random: diff=+0.199 p=1.188e-07 cliff=+0.78
+  expert    vs random: diff=+0.524 p=1.51e-11 cliff=+1.00
+  learned   vs random: diff=+0.019 p=0.5088 cliff=-0.00
+
+== self-fit (circular control) ==
+[self-formation] n= 30 RCI*=0.981 [0.978,0.983] RCI=0.651 z=+4.01 GD/ep=-2.87
+[self-random] n= 30 RCI*=0.984 [0.979,0.988] RCI=0.830 z=+4.45 GD/ep=-9.17
+[self-expert] n= 30 RCI*=0.994 [0.994,0.995] RCI=0.545 z=+5.24 GD/ep=-3.17
+[self-learned] n= 30 RCI*=0.906 [0.865,0.937] RCI=0.854 z=+2.58 GD/ep=-2.77
+
+PRE-REGISTERED (reference = formation):
+  H1 formation > random, p<0.05 : True
+  H2 cliff >= 0.5               : True
+written eval_rci_v2_discrimination.json

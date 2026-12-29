@@ -1,0 +1,17 @@
+{
+  "checkpoint": "ck_randsub_42/hmarl_full.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.0,
+      "ga": 0.45,
+      "gd": -0.45,
+      "poss": 0.013566666666666668,
+      "ball_x": -0.7440895591219785,
+      "gd_total": -9,
+      "ga_total": 9,
+      "gf_total": 0,
+      "n": 20
+    }
+  }
+}

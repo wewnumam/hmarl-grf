@@ -1,0 +1,28 @@
+{
+  "checkpoint": "checkpoints_noterm_s7/hmarl_full.pt",
+  "scenario": "11_vs_11_easy_stochastic",
+  "results": {
+    "learned": {
+      "gf": 0.05,
+      "ga": 14.75,
+      "gd": -14.7,
+      "poss": 0.16215000000000002,
+      "ball_x": -0.22438872087862846,
+      "gd_total": -294,
+      "ga_total": 295,
+      "gf_total": 1,
+      "n": 20
+    },
+    "random": {
+      "gf": 0.0,
+      "ga": 8.0,
+      "gd": -8.0,
+      "poss": 0.03691666666666667,
+      "ball_x": -0.3376481127382562,
+      "gd_total": -160,
+      "ga_total": 160,
+      "gf_total": 0,
+      "n": 20
+    }
+  }
+}

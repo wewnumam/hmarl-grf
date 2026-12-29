@@ -1,0 +1,12 @@
+Ablation: FAI=True | PPR=True | RCI=True
+Action mask: True
+HMARL Training | Device: cpu
+Total timesteps: 10,000,000
+Log dir: dumps_stoch_ckpt10m
+Dump every 500 episodes (max 10 kept)
+============================================================
+Training:   0%|          | 0/10000000 [00:00<?, ?step/s]
+[SHUTDOWN] SIGTERM received — saving checkpoint...
+Checkpoint saved: checkpoints_stoch_ckpt10m/hmarl_model.pt
+Run log saved to dumps_stoch_ckpt10m/training_log.json
+Training:   0%|          | 0/10000000 [00:19<?, ?step/s]

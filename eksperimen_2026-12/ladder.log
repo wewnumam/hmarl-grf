@@ -1,0 +1,4 @@
+[ladder] 2026-12-15T01:59:36Z previous run finished
+[ladder] 2026-12-15T01:59:36Z START easy_ckpt10m --timesteps 10000000 --scenario 11_vs_11_easy_stochastic --checkpoint-reward --seed 42
+[ladder] 2026-12-15T11:02:53Z DONE easy_ckpt10m (exit 0)
+[ladder] 2026-12-15T11:02:53Z START stoch_ckpt10m --timesteps 10000000 --scenario 11_vs_11_stochastic --checkpoint-reward --seed 42

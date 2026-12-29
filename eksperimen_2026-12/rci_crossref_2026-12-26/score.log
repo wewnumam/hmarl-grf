@@ -1,0 +1,18 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+loaded {'formation:s7': 40, 'learned:s11': 40, 'learned:s7': 40, 'random:s11': 40, 'random:s7': 40}
+s7 self_v2_half    RCI*=0.860 rand=0.344 AUROC=0.980 V1band=True V1htmt=True SBoe=1.000 SBfs=0.675 V4d=1.80 V6r=-0.627
+s7 xseed_s11       RCI*=0.890 rand=0.397 AUROC=0.973 V1band=True V1htmt=True SBoe=1.000 SBfs=0.752 V4d=1.27 V6r=-0.587
+s7 coord           RCI*=0.388 rand=0.437 AUROC=0.391 V1band=True V1htmt=True SBoe=1.000 SBfs=0.669 V4d=-0.19 V6r=+0.595
+s7 pooled_pop      RCI*=0.532 rand=0.540 AUROC=0.484 V1band=True V1htmt=True SBoe=1.000 SBfs=0.801 V4d=1.50 V6r=+0.334
+s11 self_v2_half    RCI*=0.915 rand=0.423 AUROC=0.996 V1band=True V1htmt=True SBoe=1.000 SBfs=0.852 V4d=1.35 V6r=-0.465
+s11 xseed_s7        RCI*=0.890 rand=0.321 AUROC=0.999 V1band=True V1htmt=True SBoe=1.000 SBfs=0.792 V4d=1.20 V6r=-0.394
+s11 pooled_pop      RCI*=0.869 rand=0.683 AUROC=0.824 V1band=True V1htmt=True SBoe=1.000 SBfs=0.805 V4d=1.61 V6r=-0.499
+formation s7: n=40 GD/ep=-3.42
+learned s11: n=40 GD/ep=-10.20
+learned s7: n=40 GD/ep=-10.90
+random s11: n=40 GD/ep=-8.18
+random s7: n=40 GD/ep=-7.60
+written /root/crossref/report.json

@@ -1,0 +1,776 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Ablation: FAI=True | PPR=True | RCI=True
+Action mask: True
+HMARL Training | Device: cpu
+Total timesteps: 400,000
+Log dir: dumps_curr1_rt
+Dump every 100000 episodes (max 10 kept)
+============================================================
+[  0.4%] Ep     25 | Step     1526/400,000 | AvgR(100):    -0.08 | RCI: 0.830 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 342.2 steps/s | ETA 00:19:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[  0.9%] Ep     50 | Step     3459/400,000 | AvgR(100):    -0.15 | RCI: 0.813 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 280.9 steps/s | ETA 00:23:31
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[  1.4%] Ep     75 | Step     5725/400,000 | AvgR(100):    -0.11 | RCI: 0.811 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 280.4 steps/s | ETA 00:23:26
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  2.0%] Ep    100 | Step     8074/400,000 | AvgR(100):    -0.10 | RCI: 0.831 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 227.2 steps/s | ETA 00:28:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[  2.5%] Ep    125 | Step     9889/400,000 | AvgR(100):    -0.12 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 235.2 steps/s | ETA 00:27:38
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  3.1%] Ep    150 | Step    12251/400,000 | AvgR(100):    -0.09 | RCI: 0.818 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 207.7 steps/s | ETA 00:31:06
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  3.6%] Ep    175 | Step    14509/400,000 | AvgR(100):    -0.10 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 217.6 steps/s | ETA 00:29:31
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[  4.2%] Ep    200 | Step    16621/400,000 | AvgR(100):    -0.11 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 224.6 steps/s | ETA 00:28:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  4.7%] Ep    225 | Step    18758/400,000 | AvgR(100):    -0.08 | RCI: 0.825 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 232.1 steps/s | ETA 00:27:22
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  5.2%] Ep    250 | Step    20862/400,000 | AvgR(100):    -0.06 | RCI: 0.823 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 216.9 steps/s | ETA 00:29:07
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  5.7%] Ep    275 | Step    22806/400,000 | AvgR(100):    -0.07 | RCI: 0.812 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 216.7 steps/s | ETA 00:29:00
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  6.2%] Ep    300 | Step    24765/400,000 | AvgR(100):    -0.06 | RCI: 0.814 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 208.7 steps/s | ETA 00:29:58
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  6.7%] Ep    325 | Step    26854/400,000 | AvgR(100):    -0.08 | RCI: 0.824 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.4 steps/s | ETA 00:30:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  7.2%] Ep    350 | Step    28941/400,000 | AvgR(100):    -0.08 | RCI: 0.832 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.9 steps/s | ETA 00:30:19
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  7.7%] Ep    375 | Step    30757/400,000 | AvgR(100):    -0.08 | RCI: 0.834 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.5 steps/s | ETA 00:32:39
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  8.1%] Ep    400 | Step    32502/400,000 | AvgR(100):    -0.08 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 174.0 steps/s | ETA 00:35:12
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  8.7%] Ep    425 | Step    34683/400,000 | AvgR(100):    -0.06 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 172.8 steps/s | ETA 00:35:13
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  9.1%] Ep    450 | Step    36344/400,000 | AvgR(100):    -0.06 | RCI: 0.808 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 169.8 steps/s | ETA 00:35:42
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[  9.6%] Ep    475 | Step    38206/400,000 | AvgR(100):    -0.08 | RCI: 0.813 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 172.1 steps/s | ETA 00:35:01
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 10.1%] Ep    500 | Step    40305/400,000 | AvgR(100):    -0.06 | RCI: 0.826 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 174.7 steps/s | ETA 00:34:19
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 10.5%] Ep    525 | Step    42104/400,000 | AvgR(100):    -0.08 | RCI: 0.809 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 172.3 steps/s | ETA 00:34:36
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 11.0%] Ep    550 | Step    44003/400,000 | AvgR(100):    -0.06 | RCI: 0.811 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 169.8 steps/s | ETA 00:34:56
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 11.6%] Ep    575 | Step    46414/400,000 | AvgR(100):    -0.06 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 169.3 steps/s | ETA 00:34:48
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 12.0%] Ep    600 | Step    48154/400,000 | AvgR(100):    -0.07 | RCI: 0.818 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 167.8 steps/s | ETA 00:34:56
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 12.4%] Ep    625 | Step    49708/400,000 | AvgR(100):    -0.09 | RCI: 0.809 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 166.7 steps/s | ETA 00:35:01
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 12.8%] Ep    650 | Step    51324/400,000 | AvgR(100):    -0.08 | RCI: 0.823 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 164.3 steps/s | ETA 00:35:22
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 13.4%] Ep    675 | Step    53756/400,000 | AvgR(100):    -0.06 | RCI: 0.832 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 167.5 steps/s | ETA 00:34:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 13.9%] Ep    700 | Step    55475/400,000 | AvgR(100):    -0.03 | RCI: 0.840 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 169.7 steps/s | ETA 00:33:50
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 14.3%] Ep    725 | Step    57151/400,000 | AvgR(100):     0.00 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 171.7 steps/s | ETA 00:33:17
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 90.0% | Avg Reward: 0.90 | GD: 9
+[ 14.9%] Ep    750 | Step    59520/400,000 | AvgR(100):     0.00 | RCI: 0.840 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 174.8 steps/s | ETA 00:32:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 15.6%] Ep    775 | Step    62312/400,000 | AvgR(100):    -0.00 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 174.7 steps/s | ETA 00:32:12
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 16.1%] Ep    800 | Step    64537/400,000 | AvgR(100):    -0.02 | RCI: 0.838 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 177.3 steps/s | ETA 00:31:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 16.7%] Ep    825 | Step    66834/400,000 | AvgR(100):    -0.05 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 176.7 steps/s | ETA 00:31:25
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 17.3%] Ep    850 | Step    69228/400,000 | AvgR(100):    -0.07 | RCI: 0.817 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 179.3 steps/s | ETA 00:30:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 17.9%] Ep    875 | Step    71448/400,000 | AvgR(100):    -0.06 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 181.7 steps/s | ETA 00:30:08
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 18.4%] Ep    900 | Step    73625/400,000 | AvgR(100):    -0.06 | RCI: 0.840 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 183.7 steps/s | ETA 00:29:37
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 18.9%] Ep    925 | Step    75561/400,000 | AvgR(100):    -0.03 | RCI: 0.839 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.5 steps/s | ETA 00:29:09
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 19.3%] Ep    950 | Step    77382/400,000 | AvgR(100):    -0.03 | RCI: 0.824 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.6 steps/s | ETA 00:29:07
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 19.8%] Ep    975 | Step    79248/400,000 | AvgR(100):    -0.02 | RCI: 0.814 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.0 steps/s | ETA 00:28:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 20.3%] Ep   1000 | Step    81192/400,000 | AvgR(100):    -0.03 | RCI: 0.830 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.6 steps/s | ETA 00:28:19
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 20.8%] Ep   1025 | Step    83064/400,000 | AvgR(100):    -0.04 | RCI: 0.848 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.7 steps/s | ETA 00:28:17
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 21.3%] Ep   1050 | Step    85046/400,000 | AvgR(100):    -0.02 | RCI: 0.857 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.1 steps/s | ETA 00:27:54
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 21.7%] Ep   1075 | Step    86999/400,000 | AvgR(100):    -0.03 | RCI: 0.856 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.4 steps/s | ETA 00:27:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 22.3%] Ep   1100 | Step    89037/400,000 | AvgR(100):    -0.03 | RCI: 0.836 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 191.0 steps/s | ETA 00:27:07
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 22.8%] Ep   1125 | Step    91037/400,000 | AvgR(100):    -0.02 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 192.5 steps/s | ETA 00:26:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 23.2%] Ep   1150 | Step    92912/400,000 | AvgR(100):    -0.00 | RCI: 0.845 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 193.9 steps/s | ETA 00:26:23
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 23.7%] Ep   1175 | Step    94804/400,000 | AvgR(100):    -0.01 | RCI: 0.828 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 195.0 steps/s | ETA 00:26:05
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 24.2%] Ep   1200 | Step    96787/400,000 | AvgR(100):     0.03 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.3 steps/s | ETA 00:25:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 90.0% | Avg Reward: 0.90 | GD: 9
+[ 24.8%] Ep   1225 | Step    99044/400,000 | AvgR(100):     0.09 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.9 steps/s | ETA 00:25:20
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 25.3%] Ep   1250 | Step   101305/400,000 | AvgR(100):     0.08 | RCI: 0.851 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.4 steps/s | ETA 00:24:57
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 25.9%] Ep   1275 | Step   103500/400,000 | AvgR(100):     0.10 | RCI: 0.856 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.6 steps/s | ETA 00:24:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 26.4%] Ep   1300 | Step   105569/400,000 | AvgR(100):     0.10 | RCI: 0.850 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.8 steps/s | ETA 00:24:48
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 26.9%] Ep   1325 | Step   107725/400,000 | AvgR(100):     0.07 | RCI: 0.849 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.1 steps/s | ETA 00:24:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 27.5%] Ep   1350 | Step   110018/400,000 | AvgR(100):     0.10 | RCI: 0.852 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.5 steps/s | ETA 00:24:06
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 28.0%] Ep   1375 | Step   111990/400,000 | AvgR(100):     0.12 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.6 steps/s | ETA 00:23:48
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 28.5%] Ep   1400 | Step   113995/400,000 | AvgR(100):     0.10 | RCI: 0.823 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.5 steps/s | ETA 00:23:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 90.0% | Avg Reward: 0.90 | GD: 9
+[ 28.9%] Ep   1425 | Step   115740/400,000 | AvgR(100):     0.08 | RCI: 0.816 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.3 steps/s | ETA 00:23:18
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 29.5%] Ep   1450 | Step   117921/400,000 | AvgR(100):     0.09 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 204.4 steps/s | ETA 00:22:59
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 30.1%] Ep   1475 | Step   120386/400,000 | AvgR(100):     0.06 | RCI: 0.849 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 205.8 steps/s | ETA 00:22:38
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 30.7%] Ep   1500 | Step   122620/400,000 | AvgR(100):     0.06 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 207.0 steps/s | ETA 00:22:20
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 31.2%] Ep   1525 | Step   124974/400,000 | AvgR(100):     0.07 | RCI: 0.846 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 208.1 steps/s | ETA 00:22:01
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 31.7%] Ep   1550 | Step   126958/400,000 | AvgR(100):     0.04 | RCI: 0.830 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 208.9 steps/s | ETA 00:21:46
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 32.2%] Ep   1575 | Step   128793/400,000 | AvgR(100):     0.04 | RCI: 0.804 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 208.1 steps/s | ETA 00:21:43
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 32.8%] Ep   1600 | Step   131129/400,000 | AvgR(100):     0.03 | RCI: 0.795 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 209.3 steps/s | ETA 00:21:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 33.3%] Ep   1625 | Step   133322/400,000 | AvgR(100):     0.06 | RCI: 0.822 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 207.7 steps/s | ETA 00:21:23
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 33.8%] Ep   1650 | Step   135373/400,000 | AvgR(100):     0.08 | RCI: 0.830 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 206.3 steps/s | ETA 00:21:22
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 34.4%] Ep   1675 | Step   137517/400,000 | AvgR(100):     0.08 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.8 steps/s | ETA 00:21:40
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 35.0%] Ep   1700 | Step   139874/400,000 | AvgR(100):     0.10 | RCI: 0.844 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.6 steps/s | ETA 00:21:23
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 35.4%] Ep   1725 | Step   141745/400,000 | AvgR(100):     0.08 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.3 steps/s | ETA 00:21:10
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 35.9%] Ep   1750 | Step   143757/400,000 | AvgR(100):     0.06 | RCI: 0.828 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 204.0 steps/s | ETA 00:20:55
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 36.5%] Ep   1775 | Step   145914/400,000 | AvgR(100):     0.11 | RCI: 0.841 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 204.9 steps/s | ETA 00:20:39
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 37.0%] Ep   1800 | Step   147968/400,000 | AvgR(100):     0.10 | RCI: 0.844 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 205.6 steps/s | ETA 00:20:25
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 37.4%] Ep   1825 | Step   149698/400,000 | AvgR(100):     0.12 | RCI: 0.822 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 205.9 steps/s | ETA 00:20:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 37.9%] Ep   1850 | Step   151744/400,000 | AvgR(100):     0.11 | RCI: 0.804 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.2 steps/s | ETA 00:20:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 38.6%] Ep   1875 | Step   154410/400,000 | AvgR(100):     0.09 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.2 steps/s | ETA 00:20:14
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 39.1%] Ep   1900 | Step   156528/400,000 | AvgR(100):     0.09 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.8 steps/s | ETA 00:20:00
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 39.7%] Ep   1925 | Step   158955/400,000 | AvgR(100):     0.06 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.4 steps/s | ETA 00:19:56
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 40.3%] Ep   1950 | Step   161237/400,000 | AvgR(100):     0.10 | RCI: 0.836 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.2 steps/s | ETA 00:19:41
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 40.8%] Ep   1975 | Step   163108/400,000 | AvgR(100):     0.06 | RCI: 0.821 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.6 steps/s | ETA 00:19:29
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 41.2%] Ep   2000 | Step   164905/400,000 | AvgR(100):     0.05 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.0 steps/s | ETA 00:19:17
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 41.7%] Ep   2025 | Step   166822/400,000 | AvgR(100):     0.06 | RCI: 0.836 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.1 steps/s | ETA 00:19:08
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 42.2%] Ep   2050 | Step   168727/400,000 | AvgR(100):     0.03 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.2 steps/s | ETA 00:18:58
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 42.7%] Ep   2075 | Step   170992/400,000 | AvgR(100):     0.03 | RCI: 0.828 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.3 steps/s | ETA 00:18:46
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 43.2%] Ep   2100 | Step   172917/400,000 | AvgR(100):     0.05 | RCI: 0.828 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.3 steps/s | ETA 00:18:37
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 43.8%] Ep   2125 | Step   175015/400,000 | AvgR(100):     0.03 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.5 steps/s | ETA 00:18:31
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 44.3%] Ep   2150 | Step   177101/400,000 | AvgR(100):     0.03 | RCI: 0.835 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.6 steps/s | ETA 00:18:20
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 44.8%] Ep   2175 | Step   179344/400,000 | AvgR(100):     0.03 | RCI: 0.844 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.2 steps/s | ETA 00:18:05
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 45.4%] Ep   2200 | Step   181443/400,000 | AvgR(100):     0.06 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.8 steps/s | ETA 00:17:52
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 45.9%] Ep   2225 | Step   183579/400,000 | AvgR(100):     0.08 | RCI: 0.822 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 204.2 steps/s | ETA 00:17:39
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 46.5%] Ep   2250 | Step   185861/400,000 | AvgR(100):     0.12 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.9 steps/s | ETA 00:17:35
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 47.0%] Ep   2275 | Step   187976/400,000 | AvgR(100):     0.12 | RCI: 0.844 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 203.3 steps/s | ETA 00:17:22
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 47.5%] Ep   2300 | Step   190003/400,000 | AvgR(100):     0.11 | RCI: 0.839 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.0 steps/s | ETA 00:17:19
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 48.0%] Ep   2325 | Step   192122/400,000 | AvgR(100):     0.10 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.0 steps/s | ETA 00:17:08
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 48.5%] Ep   2350 | Step   194122/400,000 | AvgR(100):     0.06 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 202.2 steps/s | ETA 00:16:58
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 49.0%] Ep   2375 | Step   196095/400,000 | AvgR(100):     0.07 | RCI: 0.823 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.0 steps/s | ETA 00:16:54
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 49.5%] Ep   2400 | Step   198080/400,000 | AvgR(100):     0.05 | RCI: 0.825 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 201.3 steps/s | ETA 00:16:43
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 50.1%] Ep   2425 | Step   200300/400,000 | AvgR(100):     0.07 | RCI: 0.856 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.1 steps/s | ETA 00:16:38
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 50.6%] Ep   2450 | Step   202297/400,000 | AvgR(100):     0.10 | RCI: 0.863 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.4 steps/s | ETA 00:16:26
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 51.1%] Ep   2475 | Step   204593/400,000 | AvgR(100):     0.07 | RCI: 0.850 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.3 steps/s | ETA 00:16:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 51.6%] Ep   2500 | Step   206438/400,000 | AvgR(100):     0.07 | RCI: 0.824 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.0 steps/s | ETA 00:16:12
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 52.1%] Ep   2525 | Step   208547/400,000 | AvgR(100):     0.09 | RCI: 0.841 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.2 steps/s | ETA 00:16:01
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 52.6%] Ep   2550 | Step   210590/400,000 | AvgR(100):     0.06 | RCI: 0.866 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.4 steps/s | ETA 00:15:49
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 53.2%] Ep   2575 | Step   212704/400,000 | AvgR(100):     0.09 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.7 steps/s | ETA 00:15:38
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 53.7%] Ep   2600 | Step   214811/400,000 | AvgR(100):     0.07 | RCI: 0.850 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.0 steps/s | ETA 00:15:25
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 54.2%] Ep   2625 | Step   216855/400,000 | AvgR(100):     0.04 | RCI: 0.840 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.8 steps/s | ETA 00:15:21
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 54.8%] Ep   2650 | Step   219025/400,000 | AvgR(100):     0.07 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.6 steps/s | ETA 00:15:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 55.2%] Ep   2675 | Step   220930/400,000 | AvgR(100):     0.05 | RCI: 0.849 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.9 steps/s | ETA 00:15:04
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 55.8%] Ep   2700 | Step   223225/400,000 | AvgR(100):     0.08 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.2 steps/s | ETA 00:14:51
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 56.4%] Ep   2725 | Step   225433/400,000 | AvgR(100):     0.09 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.5 steps/s | ETA 00:14:39
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 56.9%] Ep   2750 | Step   227419/400,000 | AvgR(100):     0.07 | RCI: 0.849 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.7 steps/s | ETA 00:14:28
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 57.4%] Ep   2775 | Step   229740/400,000 | AvgR(100):     0.08 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.2 steps/s | ETA 00:14:14
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 58.0%] Ep   2800 | Step   231847/400,000 | AvgR(100):     0.11 | RCI: 0.831 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.2 steps/s | ETA 00:14:04
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 58.5%] Ep   2825 | Step   234020/400,000 | AvgR(100):     0.10 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.5 steps/s | ETA 00:13:51
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 59.0%] Ep   2850 | Step   236106/400,000 | AvgR(100):     0.14 | RCI: 0.840 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.8 steps/s | ETA 00:13:40
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 59.5%] Ep   2875 | Step   237914/400,000 | AvgR(100):     0.14 | RCI: 0.837 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.8 steps/s | ETA 00:13:31
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 60.0%] Ep   2900 | Step   240089/400,000 | AvgR(100):     0.13 | RCI: 0.829 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.1 steps/s | ETA 00:13:19
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 60.6%] Ep   2925 | Step   242356/400,000 | AvgR(100):     0.13 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.4 steps/s | ETA 00:13:06
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 61.2%] Ep   2950 | Step   244720/400,000 | AvgR(100):     0.15 | RCI: 0.845 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.7 steps/s | ETA 00:12:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 61.7%] Ep   2975 | Step   246761/400,000 | AvgR(100):     0.15 | RCI: 0.820 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 200.6 steps/s | ETA 00:12:43
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 62.3%] Ep   3000 | Step   249066/400,000 | AvgR(100):     0.14 | RCI: 0.813 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.7 steps/s | ETA 00:12:35
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 62.8%] Ep   3025 | Step   251388/400,000 | AvgR(100):     0.13 | RCI: 0.802 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 199.6 steps/s | ETA 00:12:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 63.5%] Ep   3050 | Step   254036/400,000 | AvgR(100):     0.09 | RCI: 0.763 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.9 steps/s | ETA 00:12:13
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 64.0%] Ep   3075 | Step   256142/400,000 | AvgR(100):     0.07 | RCI: 0.797 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 198.0 steps/s | ETA 00:12:06
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 64.7%] Ep   3100 | Step   258708/400,000 | AvgR(100):     0.11 | RCI: 0.833 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.4 steps/s | ETA 00:11:55
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 65.2%] Ep   3125 | Step   260812/400,000 | AvgR(100):     0.12 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.4 steps/s | ETA 00:11:45
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 65.7%] Ep   3150 | Step   262868/400,000 | AvgR(100):     0.12 | RCI: 0.823 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 197.4 steps/s | ETA 00:11:34
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 66.2%] Ep   3175 | Step   264959/400,000 | AvgR(100):     0.15 | RCI: 0.808 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.5 steps/s | ETA 00:11:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 66.7%] Ep   3200 | Step   266952/400,000 | AvgR(100):     0.12 | RCI: 0.805 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.5 steps/s | ETA 00:11:17
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 67.3%] Ep   3225 | Step   269147/400,000 | AvgR(100):     0.12 | RCI: 0.828 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.7 steps/s | ETA 00:11:05
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 67.9%] Ep   3250 | Step   271550/400,000 | AvgR(100):     0.10 | RCI: 0.854 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.7 steps/s | ETA 00:10:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 68.5%] Ep   3275 | Step   273892/400,000 | AvgR(100):     0.07 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 195.9 steps/s | ETA 00:10:43
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 69.0%] Ep   3300 | Step   276062/400,000 | AvgR(100):     0.06 | RCI: 0.839 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 196.0 steps/s | ETA 00:10:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 69.6%] Ep   3325 | Step   278204/400,000 | AvgR(100):     0.05 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 195.1 steps/s | ETA 00:10:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 70.1%] Ep   3350 | Step   280388/400,000 | AvgR(100):     0.08 | RCI: 0.854 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 194.4 steps/s | ETA 00:10:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 70.7%] Ep   3375 | Step   282722/400,000 | AvgR(100):     0.11 | RCI: 0.856 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 193.9 steps/s | ETA 00:10:04
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 71.3%] Ep   3400 | Step   285082/400,000 | AvgR(100):     0.13 | RCI: 0.831 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 193.6 steps/s | ETA 00:09:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 71.8%] Ep   3425 | Step   287330/400,000 | AvgR(100):     0.13 | RCI: 0.816 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 193.5 steps/s | ETA 00:09:42
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 72.4%] Ep   3450 | Step   289450/400,000 | AvgR(100):     0.11 | RCI: 0.801 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 192.9 steps/s | ETA 00:09:33
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 72.9%] Ep   3475 | Step   291597/400,000 | AvgR(100):     0.10 | RCI: 0.810 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 192.1 steps/s | ETA 00:09:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 73.4%] Ep   3500 | Step   293707/400,000 | AvgR(100):     0.08 | RCI: 0.850 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 191.4 steps/s | ETA 00:09:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 74.0%] Ep   3525 | Step   296043/400,000 | AvgR(100):     0.10 | RCI: 0.860 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 191.5 steps/s | ETA 00:09:02
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 74.5%] Ep   3550 | Step   298048/400,000 | AvgR(100):     0.10 | RCI: 0.857 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 191.5 steps/s | ETA 00:08:52
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 74.9%] Ep   3575 | Step   299708/400,000 | AvgR(100):     0.08 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.7 steps/s | ETA 00:08:46
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 75.5%] Ep   3600 | Step   302041/400,000 | AvgR(100):     0.08 | RCI: 0.839 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.8 steps/s | ETA 00:08:36
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 76.0%] Ep   3625 | Step   304017/400,000 | AvgR(100):     0.06 | RCI: 0.862 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.1 steps/s | ETA 00:08:25
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 76.5%] Ep   3650 | Step   306191/400,000 | AvgR(100):     0.05 | RCI: 0.865 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.5 steps/s | ETA 00:08:14
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 77.0%] Ep   3675 | Step   308062/400,000 | AvgR(100):     0.05 | RCI: 0.866 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.7 steps/s | ETA 00:08:04
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 77.5%] Ep   3700 | Step   310177/400,000 | AvgR(100):     0.03 | RCI: 0.848 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.2 steps/s | ETA 00:07:54
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 78.1%] Ep   3725 | Step   312429/400,000 | AvgR(100):     0.03 | RCI: 0.865 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.9 steps/s | ETA 00:07:46
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 78.7%] Ep   3750 | Step   314754/400,000 | AvgR(100):     0.02 | RCI: 0.872 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.6 steps/s | ETA 00:07:34
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 79.2%] Ep   3775 | Step   316807/400,000 | AvgR(100):     0.06 | RCI: 0.853 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.6 steps/s | ETA 00:07:23
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 79.7%] Ep   3800 | Step   318761/400,000 | AvgR(100):     0.07 | RCI: 0.860 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.0 steps/s | ETA 00:07:14
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 80.2%] Ep   3825 | Step   320930/400,000 | AvgR(100):     0.08 | RCI: 0.875 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.3 steps/s | ETA 00:07:02
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 80.7%] Ep   3850 | Step   322871/400,000 | AvgR(100):     0.08 | RCI: 0.870 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.7 steps/s | ETA 00:06:53
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 81.2%] Ep   3875 | Step   324753/400,000 | AvgR(100):     0.04 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.9 steps/s | ETA 00:06:42
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 81.7%] Ep   3900 | Step   326716/400,000 | AvgR(100):     0.06 | RCI: 0.846 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.3 steps/s | ETA 00:06:33
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 82.2%] Ep   3925 | Step   328791/400,000 | AvgR(100):     0.04 | RCI: 0.868 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.8 steps/s | ETA 00:06:23
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 82.7%] Ep   3950 | Step   330853/400,000 | AvgR(100):     0.04 | RCI: 0.872 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.9 steps/s | ETA 00:06:11
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 83.2%] Ep   3975 | Step   332900/400,000 | AvgR(100):     0.07 | RCI: 0.865 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.2 steps/s | ETA 00:06:00
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 83.7%] Ep   4000 | Step   334922/400,000 | AvgR(100):     0.08 | RCI: 0.858 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.0 steps/s | ETA 00:05:49
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 84.3%] Ep   4025 | Step   337031/400,000 | AvgR(100):     0.08 | RCI: 0.860 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.3 steps/s | ETA 00:05:41
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 84.8%] Ep   4050 | Step   339374/400,000 | AvgR(100):     0.09 | RCI: 0.847 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.8 steps/s | ETA 00:05:28
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 10.0% | Avg Reward: 0.10 | GD: 1
+[ 85.4%] Ep   4075 | Step   341416/400,000 | AvgR(100):     0.07 | RCI: 0.851 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.0 steps/s | ETA 00:05:16
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 85.9%] Ep   4100 | Step   343513/400,000 | AvgR(100):     0.05 | RCI: 0.857 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.2 steps/s | ETA 00:05:06
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 86.4%] Ep   4125 | Step   345450/400,000 | AvgR(100):     0.07 | RCI: 0.838 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.3 steps/s | ETA 00:04:55
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 86.9%] Ep   4150 | Step   347439/400,000 | AvgR(100):     0.09 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.5 steps/s | ETA 00:04:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 87.4%] Ep   4175 | Step   349629/400,000 | AvgR(100):     0.12 | RCI: 0.849 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 184.8 steps/s | ETA 00:04:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 87.9%] Ep   4200 | Step   351673/400,000 | AvgR(100):     0.12 | RCI: 0.857 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.2 steps/s | ETA 00:04:20
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 88.4%] Ep   4225 | Step   353755/400,000 | AvgR(100):     0.11 | RCI: 0.842 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.4 steps/s | ETA 00:04:09
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 89.0%] Ep   4250 | Step   356082/400,000 | AvgR(100):     0.10 | RCI: 0.864 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 185.8 steps/s | ETA 00:03:56
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 89.5%] Ep   4275 | Step   358187/400,000 | AvgR(100):     0.08 | RCI: 0.867 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.0 steps/s | ETA 00:03:44
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 90.1%] Ep   4300 | Step   360459/400,000 | AvgR(100):     0.09 | RCI: 0.845 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.3 steps/s | ETA 00:03:32
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 90.6%] Ep   4325 | Step   362542/400,000 | AvgR(100):     0.08 | RCI: 0.860 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.6 steps/s | ETA 00:03:20
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 30.0% | Avg Reward: 0.30 | GD: 3
+[ 91.2%] Ep   4350 | Step   364632/400,000 | AvgR(100):     0.08 | RCI: 0.875 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 186.9 steps/s | ETA 00:03:09
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 91.7%] Ep   4375 | Step   366615/400,000 | AvgR(100):     0.08 | RCI: 0.850 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.1 steps/s | ETA 00:02:58
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 92.2%] Ep   4400 | Step   368634/400,000 | AvgR(100):     0.09 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.3 steps/s | ETA 00:02:47
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 100.0% | Avg Reward: 1.00 | GD: 10
+[ 92.7%] Ep   4425 | Step   370725/400,000 | AvgR(100):     0.09 | RCI: 0.867 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.6 steps/s | ETA 00:02:36
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 93.2%] Ep   4450 | Step   372796/400,000 | AvgR(100):     0.08 | RCI: 0.857 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 187.8 steps/s | ETA 00:02:24
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 0.0% | Avg Reward: 0.00 | GD: 0
+[ 93.7%] Ep   4475 | Step   374924/400,000 | AvgR(100):     0.06 | RCI: 0.847 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.0 steps/s | ETA 00:02:13
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 90.0% | Avg Reward: 0.90 | GD: 9
+[ 94.2%] Ep   4500 | Step   376943/400,000 | AvgR(100):     0.07 | RCI: 0.827 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.2 steps/s | ETA 00:02:02
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+[ 94.8%] Ep   4525 | Step   379082/400,000 | AvgR(100):     0.09 | RCI: 0.839 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.5 steps/s | ETA 00:01:50
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 20.0% | Avg Reward: 0.20 | GD: 2
+[ 95.3%] Ep   4550 | Step   381332/400,000 | AvgR(100):     0.10 | RCI: 0.852 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 188.8 steps/s | ETA 00:01:38
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 95.9%] Ep   4575 | Step   383761/400,000 | AvgR(100):     0.10 | RCI: 0.856 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.0 steps/s | ETA 00:01:25
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 96.5%] Ep   4600 | Step   385905/400,000 | AvgR(100):     0.08 | RCI: 0.851 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.3 steps/s | ETA 00:01:14
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 97.0%] Ep   4625 | Step   388028/400,000 | AvgR(100):     0.08 | RCI: 0.834 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.6 steps/s | ETA 00:01:03
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 40.0% | Avg Reward: 0.40 | GD: 4
+[ 97.6%] Ep   4650 | Step   390350/400,000 | AvgR(100):     0.08 | RCI: 0.846 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 189.8 steps/s | ETA 00:00:50
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 98.1%] Ep   4675 | Step   392533/400,000 | AvgR(100):     0.09 | RCI: 0.855 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.0 steps/s | ETA 00:00:39
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 70.0% | Avg Reward: 0.70 | GD: 7
+[ 98.7%] Ep   4700 | Step   394837/400,000 | AvgR(100):     0.09 | RCI: 0.817 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.3 steps/s | ETA 00:00:27
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 50.0% | Avg Reward: 0.50 | GD: 5
+[ 99.3%] Ep   4725 | Step   397057/400,000 | AvgR(100):     0.10 | RCI: 0.818 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.6 steps/s | ETA 00:00:15
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 60.0% | Avg Reward: 0.60 | GD: 6
+[ 99.8%] Ep   4750 | Step   399168/400,000 | AvgR(100):     0.10 | RCI: 0.859 | FAI: 0.000 | PPR: 0.000 | Cmp: 0.000 | 190.8 steps/s | ETA 00:00:04
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+  [EVAL] WR: 80.0% | Avg Reward: 0.80 | GD: 8
+Checkpoint saved: checkpoints_curr1_rt/hmarl_model.pt
+Run log saved to dumps_curr1_rt/training_log.json
+
+Training complete. Total time: 2097.0s
+[DONE] target timesteps reached — checkpoint and run log saved

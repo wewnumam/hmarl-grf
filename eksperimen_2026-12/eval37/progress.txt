@@ -1,0 +1,9 @@
+init_random done 2
+macro_0 done 0
+macro_1 done 0
+macro_2 done 0
+macro_3 done 0
+macro_4 done 0
+macro_5 done 0
+learned done 0
+ALLDONE
