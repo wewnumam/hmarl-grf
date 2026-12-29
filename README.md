@@ -281,4 +281,5 @@ restart daemon, `docker compose build --no-cache`. Detail: `docs/reproducibility
 
 ## Lisensi
 
-Internal research use only.
+Kode, konfigurasi, dan artefak eksperimen dipublikasikan untuk reproduksi hasil dan
+penggunaan riset; hubungi penulis untuk penggunaan lain.
